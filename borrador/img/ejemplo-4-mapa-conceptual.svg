@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"
+     role="img" aria-labelledby="titulo descripcion" xml:lang="es-CO">
+  <title id="titulo">Contaminación ambiental</title>
+  <desc id="descripcion">Mapa conceptual con cinco tipos de contaminación. Cada rama conecta una fuente, un posible efecto en la salud y un ejemplo colombiano.</desc>
+
+  <!-- Fuentes de los casos y efectos, en orden de lectura.
+       Aire: https://www.metropol.gov.co/ResolucionesMetropolitanas/Resolucio%CC%81n_2020_000461.pdf
+             https://www.epa.gov/pmcourse/particle-pollution-and-respiratory-effects
+       Agua: https://car1.car.gov.co/saladeprensa/autoridades-frenan-descargas-contaminantes-sobre-el-rio-bogota-de-una-curtiembre-en-zona-rural-de-choconta
+             https://www.who.int/news-room/fact-sheets/detail/drinking-water
+       Suelo: https://www.minambiente.gov.co/wp-content/uploads/2021/06/Diagnostico_de_la_informacion_ambiental_y_social_respecto_a_la_actividad_minera_y_la_extraccion.pdf#page=138
+              https://www.minambiente.gov.co/asuntos-ambientales-sectorial-y-urbana/mercurio/
+       Acústica: https://www.metropol.gov.co/area-metropolitana/Pages/Aire/Acciones-%20por-el-territorio/Mapas_de_ruido.aspx
+                 https://www.ideam.gov.co/nuestra-entidad/estudios-ambientales/aire/ruido
+       Lumínica: https://www.minambiente.gov.co/wp-content/uploads/2025/11/DOC-PGAU-2025_2035_VF-APROBADO_24.pdf#page=73
+                 https://pubmed.ncbi.nlm.nih.gov/33086713/
+  -->
+
+  <defs>
+    <marker id="flecha" viewBox="0 0 12 12" refX="11" refY="6"
+            markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#cad6d0"/>
+    </marker>
+    <style>
+      text {
+        font-family: "Segoe UI", Calibri, Arial, sans-serif;
+        fill: #183a43;
+        font-size: 50px;
+        dominant-baseline: central;
+      }
+      .titulo { font-size: 64px; font-weight: 700; }
+      .encabezado { font-weight: 600; text-anchor: middle; }
+      .rama { font-size: 50px; font-weight: 700; text-anchor: middle; }
+      .concepto { text-anchor: middle; }
+      .linea, .flecha {
+        fill: none;
+        stroke: #cad6d0;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .flecha { marker-end: url(#flecha); }
+      .nodo { fill: #fff; stroke: #cad6d0; stroke-width: 2; }
+      .ejemplo { fill: #f6f8f7; }
+      .marca-badge { fill: #fff4ec; stroke: #f37012; stroke-width: 2; }
+      .marca-texto { font-size: 28px; font-weight: 700; fill: #c65307; text-anchor: middle; }
+      .asterisco { fill: #c65307; font-weight: 700; }
+      .nota-pie { font-size: 26px; font-weight: 600; fill: #4a6b75; text-anchor: end; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#fff"/>
+  <path class="linea" d="M56 110V890"/>
+  <g class="concepto-central">
+    <rect x="32" y="28" width="855" height="86" rx="22" fill="#edf4f2" stroke="#cad6d0" stroke-width="2"/>
+    <text class="titulo" x="67" y="71">Contaminación ambiental</text>
+    <rect class="marca-badge" x="1196" y="45" width="366" height="52" rx="26"/>
+    <text class="marca-texto" x="1379" y="71">* Dato por verificar</text>
+    <text x="84" y="163">Incluye</text>
+  </g>
+
+  <g aria-label="Relaciones de cada rama">
+    <text class="encabezado" x="532.5" y="163">Se origina en</text>
+    <text class="encabezado" x="910.5" y="163">Puede causar</text>
+    <text class="encabezado" x="1334" y="163">Caso en Colombia<tspan class="asterisco">*</tspan></text>
+  </g>
+
+  <g role="group" aria-label="Aire">
+    <path class="flecha" d="M56 282H83"/>
+    <path class="linea" d="M314 282Q325 282 325 271V216Q325 205 336 205H1334"/>
+    <path class="flecha" d="M532.5 205V226"/>
+    <path class="flecha" d="M910.5 205V226"/>
+    <path class="flecha" d="M1334 205V226"/>
+    <g class="item">
+      <rect x="84" y="228" width="234" height="108" rx="18" fill="#edf5fa" stroke="#0860a0" stroke-width="4"/>
+      <text class="rama" x="201" y="282">Aire</text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="350" y="228" width="365" height="116" rx="16"/>
+      <text class="concepto" x="532.5" y="282"><tspan x="532.5" y="258">Emisiones</tspan> <tspan x="532.5" y="306">vehiculares</tspan></text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="728" y="228" width="365" height="116" rx="16"/>
+      <text class="concepto" x="910.5" y="282">Crisis de asma</text>
+    </g>
+    <g class="item">
+      <rect class="nodo ejemplo" x="1106" y="228" width="456" height="116" rx="16"/>
+      <text class="concepto" x="1334" y="282"><tspan x="1334" y="258">Alertas en el</tspan> <tspan x="1334" y="306">Valle de Aburrá<tspan class="asterisco">*</tspan></tspan></text>
+    </g>
+  </g>
+
+  <g role="group" aria-label="Agua">
+    <path class="flecha" d="M56 434H83"/>
+    <path class="linea" d="M314 434Q325 434 325 423V368Q325 357 336 357H1334"/>
+    <path class="flecha" d="M532.5 357V378"/>
+    <path class="flecha" d="M910.5 357V378"/>
+    <path class="flecha" d="M1334 357V378"/>
+    <g class="item">
+      <rect x="84" y="380" width="234" height="108" rx="18" fill="#eaf8fa" stroke="#1399b0" stroke-width="4"/>
+      <text class="rama" x="201" y="434">Agua</text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="350" y="380" width="365" height="116" rx="16"/>
+      <text class="concepto" x="532.5" y="434"><tspan x="532.5" y="410">Descargas de</tspan> <tspan x="532.5" y="458">agua residual</tspan></text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="728" y="380" width="365" height="116" rx="16"/>
+      <text class="concepto" x="910.5" y="434"><tspan x="910.5" y="410">Diarrea por</tspan> <tspan x="910.5" y="458">agua no segura</tspan></text>
+    </g>
+    <g class="item">
+      <rect class="nodo ejemplo" x="1106" y="380" width="456" height="116" rx="16"/>
+      <text class="concepto" x="1334" y="434"><tspan x="1334" y="410">Vertimientos al</tspan> <tspan x="1334" y="458">río Bogotá<tspan class="asterisco">*</tspan></tspan></text>
+    </g>
+  </g>
+
+  <g role="group" aria-label="Suelo">
+    <path class="flecha" d="M56 586H83"/>
+    <path class="linea" d="M314 586Q325 586 325 575V520Q325 509 336 509H1334"/>
+    <path class="flecha" d="M532.5 509V530"/>
+    <path class="flecha" d="M910.5 509V530"/>
+    <path class="flecha" d="M1334 509V530"/>
+    <g class="item">
+      <rect x="84" y="532" width="234" height="108" rx="18" fill="#f3effd" stroke="#8a5cf6" stroke-width="4"/>
+      <text class="rama" x="201" y="586">Suelo</text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="350" y="532" width="365" height="116" rx="16"/>
+      <text class="concepto" x="532.5" y="586"><tspan x="532.5" y="562">Minería de oro</tspan> <tspan x="532.5" y="610">con mercurio</tspan></text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="728" y="532" width="365" height="116" rx="16"/>
+      <text class="concepto" x="910.5" y="586"><tspan x="910.5" y="562">Daño</tspan> <tspan x="910.5" y="610">neurológico</tspan></text>
+    </g>
+    <g class="item">
+      <rect class="nodo ejemplo" x="1106" y="532" width="456" height="116" rx="16"/>
+      <text class="concepto" x="1334" y="586"><tspan x="1334" y="562">Mercurio en</tspan> <tspan x="1334" y="610">suelos de Segovia<tspan class="asterisco">*</tspan></tspan></text>
+    </g>
+  </g>
+
+  <g role="group" aria-label="Acústica">
+    <path class="flecha" d="M56 738H83"/>
+    <path class="linea" d="M314 738Q325 738 325 727V672Q325 661 336 661H1334"/>
+    <path class="flecha" d="M532.5 661V682"/>
+    <path class="flecha" d="M910.5 661V682"/>
+    <path class="flecha" d="M1334 661V682"/>
+    <g class="item">
+      <rect x="84" y="684" width="234" height="108" rx="18" fill="#fff2e8" stroke="#f37012" stroke-width="4"/>
+      <text class="rama" x="201" y="738">Acústica</text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="350" y="684" width="365" height="116" rx="16"/>
+      <text class="concepto" x="532.5" y="738">Tráfico vial</text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="728" y="684" width="365" height="116" rx="16"/>
+      <text class="concepto" x="910.5" y="738"><tspan x="910.5" y="714">Alteraciones</tspan> <tspan x="910.5" y="762">del sueño</tspan></text>
+    </g>
+    <g class="item">
+      <rect class="nodo ejemplo" x="1106" y="684" width="456" height="116" rx="16"/>
+      <text class="concepto" x="1334" y="738"><tspan x="1334" y="714">Ruido vial</tspan> <tspan x="1334" y="762">en Medellín<tspan class="asterisco">*</tspan></tspan></text>
+    </g>
+  </g>
+
+  <g role="group" aria-label="Lumínica">
+    <path class="flecha" d="M56 890H83"/>
+    <path class="linea" d="M314 890Q325 890 325 879V824Q325 813 336 813H1334"/>
+    <path class="flecha" d="M532.5 813V834"/>
+    <path class="flecha" d="M910.5 813V834"/>
+    <path class="flecha" d="M1334 813V834"/>
+    <g class="item">
+      <rect x="84" y="836" width="234" height="108" rx="18" fill="#ebf6f6" stroke="#0b7d90" stroke-width="4"/>
+      <text class="rama" x="201" y="890">Lumínica</text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="350" y="836" width="365" height="116" rx="16"/>
+      <text class="concepto" x="532.5" y="890"><tspan x="532.5" y="866">Alumbrado</tspan> <tspan x="532.5" y="914">excesivo</tspan></text>
+    </g>
+    <g class="item">
+      <rect class="nodo" x="728" y="836" width="365" height="116" rx="16"/>
+      <text class="concepto" x="910.5" y="890"><tspan x="910.5" y="866">Sueño</tspan> <tspan x="910.5" y="914">fragmentado</tspan></text>
+    </g>
+    <g class="item">
+      <rect class="nodo ejemplo" x="1106" y="836" width="456" height="116" rx="16"/>
+      <text class="concepto" x="1334" y="890"><tspan x="1334" y="866">Resplandor urbano</tspan> <tspan x="1334" y="914">en Bogotá<tspan class="asterisco">*</tspan></tspan></text>
+    </g>
+  </g>
+
+  <text class="nota-pie" x="1562" y="978"><tspan class="asterisco">*</tspan> Verificar con una fuente actualizada antes de usar en clase.</text>
+</svg>

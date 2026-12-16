@@ -1,0 +1,1147 @@
+/* =========================================================
+   Cartilla IA para docentes — libro como objeto físico
+   Responsable: Antigravity (Magneto). Marca: CEA (MARCA.md).
+   Solo material, color, textura, tipografía y editorialidad.
+   La geometría 3D y las animaciones viven en css/volteo.css.
+   Todo escala con container-type: inline-size (cqw) para que
+   nada dependa de scroll interno en ninguna pantalla.
+   ========================================================= */
+
+/* =========================================================
+   1. LA MESA (fondo de escena, claro y oscuro)
+   ========================================================= */
+.mesa {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #e4e8e1;
+  background-image:
+    radial-gradient(ellipse 80% 65% at 50% 42%, rgba(250, 251, 247, 0.72) 0%, rgba(215, 223, 217, 0.45) 55%, rgba(190, 202, 196, 0.55) 100%),
+    radial-gradient(rgba(24, 58, 67, 0.085) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+  background-position: center, center;
+  transition: background-color 0.4s var(--cea-curva);
+}
+
+body[data-tema="oscuro"] .mesa {
+  background-color: #071519;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 50% 40%, rgba(138, 92, 246, 0.1) 0%, rgba(13, 34, 39, 0.75) 52%, rgba(5, 14, 17, 0.94) 100%),
+    radial-gradient(rgba(232, 239, 236, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+.escenario {
+  background: transparent;
+}
+
+/* =========================================================
+   2. LA TAPA DURA (#portada.tapa y copia en volteo)
+   Escala 100% proporcional con cqw: sin scroll interno nunca.
+   ========================================================= */
+.tapa {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  aspect-ratio: 8.5 / 11;
+  container-type: inline-size;
+  background-color: var(--cea-noche);
+  background-image:
+    /* Relieve sutil de tela encuadernada */
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.016) 0 1px,
+      transparent 1px 3px
+    ),
+    /* Luz cenital suave (arranca en noche exacta #0d2227 para fundir logos) */
+    radial-gradient(circle at 52% 46%, rgba(138, 92, 246, 0.2) 0%, rgba(19, 153, 176, 0.07) 36%, transparent 68%),
+    linear-gradient(180deg, var(--cea-noche) 0%, #0d2227 32%, #0a1b20 100%);
+  color: var(--cea-texto-noche);
+  border-radius: 5px 16px 16px 5px;
+  border: 1px solid rgba(232, 239, 236, 0.12);
+  border-left: 0;
+  overflow: hidden;
+  /* Grosor visible del bloque de hojas + sombra del libro cerrado sobre la mesa */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    inset -2px 0 6px rgba(0, 0, 0, 0.32),
+    3px 2px 0 0 #ecefe7,
+    4px 2px 0 0 #c9d4ce,
+    6px 4px 0 0 #f4f6f0,
+    7px 4px 0 0 #c1cdc7,
+    9px 6px 0 0 #09191d,
+    0 2px 6px rgba(24, 14, 7, 0.42),
+    18px 28px 48px -6px rgba(28, 16, 8, 0.56),
+    6px 10px 18px -2px rgba(28, 16, 8, 0.36);
+}
+
+body[data-tema="oscuro"] .tapa {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset -2px 0 6px rgba(0, 0, 0, 0.45),
+    3px 2px 0 0 #1f3d45,
+    4px 2px 0 0 #12282e,
+    6px 4px 0 0 #264851,
+    7px 4px 0 0 #12282e,
+    9px 6px 0 0 #061114,
+    20px 30px 56px -6px rgba(0, 0, 0, 0.72),
+    8px 12px 22px -4px rgba(0, 0, 0, 0.52);
+}
+
+.volteo__cara .tapa {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset -2px 0 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Lomo con las 4 piezas CEA + bisagra de encuadernación */
+.tapa__lomo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4.2cqw;
+  min-width: 12px;
+  max-width: 24px;
+  background: linear-gradient(
+    180deg,
+    var(--cea-naranja) 0 25%,
+    var(--cea-azul) 25% 50%,
+    var(--cea-turquesa) 50% 75%,
+    var(--cea-violeta) 75% 100%
+  );
+  box-shadow:
+    inset 2px 0 3px rgba(255, 255, 255, 0.22),
+    inset -4px 0 7px rgba(0, 0, 0, 0.34),
+    2px 0 0 rgba(0, 0, 0, 0.42),
+    4px 0 0 rgba(255, 255, 255, 0.08);
+  z-index: 2;
+}
+
+.tapa::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(max(12px, min(24px, 4.2cqw)) + 5px);
+  width: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.42),
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tapa::after {
+  content: "";
+  position: absolute;
+  inset: 3cqw 3cqw 3cqw 7.6cqw;
+  border: 1px solid rgba(232, 239, 236, 0.11);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tapa__interior {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 2.6cqw;
+  height: 100%;
+  overflow: hidden !important;
+  padding: 5.5cqw 5.5cqw 5.5cqw 10.5cqw;
+}
+
+.tapa__logos {
+  display: flex;
+  align-items: center;
+  gap: 2.8cqw;
+  flex-wrap: nowrap;
+  padding-bottom: 2.4cqw;
+  border-bottom: 1px solid rgba(232, 239, 236, 0.14);
+}
+
+.tapa__logos img {
+  height: clamp(18px, 6.4cqw, 36px);
+  width: auto;
+}
+
+.tapa__logos .separador {
+  width: 1px;
+  height: clamp(16px, 5.2cqw, 30px);
+  background: rgba(232, 239, 236, 0.28);
+  flex: none;
+}
+
+/* Símbolo en partículas con relieve sutil en el centro de la tapa */
+.tapa__simbolo {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: min(46cqw, 250px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 5%;
+  border-radius: 4cqw;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(138, 92, 246, 0.16) 0%,
+    rgba(20, 176, 189, 0.06) 48%,
+    transparent 74%
+  );
+  border: 1px solid rgba(232, 239, 236, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.tapa__simbolo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 6px 16px rgba(138, 92, 246, 0.24));
+}
+
+.tapa__textos {
+  display: grid;
+  gap: 1.4cqw;
+}
+
+.tapa__rotulo {
+  margin: 0;
+  font: 600 clamp(0.56rem, 2.05cqw, 0.78rem)/1.25 var(--f-rotulo);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cea-acento-noche);
+}
+
+.tapa__titulo {
+  margin: 0;
+  font: 700 clamp(1.15rem, 6.8cqw, 2.55rem)/1.06 var(--f-titulo);
+  letter-spacing: -0.025em;
+  color: var(--cea-texto-noche);
+  text-wrap: balance;
+}
+
+.tapa__nota {
+  margin: 0.4cqw 0 0;
+  width: fit-content;
+  font: 500 clamp(0.56rem, 1.9cqw, 0.74rem)/1.25 var(--f-rotulo);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a9bcb8;
+}
+
+.tapa__nota.pendiente,
+.tapa__nota[data-pendiente] {
+  background: rgba(255, 173, 121, 0.1);
+  border-left: 2.5px dashed var(--cea-naranja-noche);
+  border-radius: 0 6px 6px 0;
+  padding: 0.7cqw 1.6cqw;
+  color: #cddad7;
+  text-decoration: none;
+}
+
+.tapa__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8cqw;
+  padding-top: 0.8cqw;
+}
+
+.tapa .boton {
+  min-height: clamp(32px, 8.2cqw, 44px);
+  padding: 1.4cqw 3.4cqw;
+  font-size: clamp(0.74rem, 2.7cqw, 0.95rem);
+  color: var(--cea-texto-noche);
+  border-color: rgba(232, 239, 236, 0.28);
+  background: rgba(13, 34, 39, 0.45);
+}
+
+.tapa .boton:hover {
+  border-color: var(--cea-acento-noche);
+  color: var(--cea-acento-noche);
+}
+
+.tapa .boton--primario {
+  background: var(--cea-violeta);
+  border-color: var(--cea-violeta);
+  color: #ffffff;
+}
+
+.tapa .boton--primario:hover {
+  background: var(--cea-papel);
+  border-color: var(--cea-papel);
+  color: var(--cea-tinta);
+}
+
+/* =========================================================
+   2b. CONTRATAPA (.tapa--contratapa / #contratapa)
+   Misma encuadernación dura noche CEA, lomo a la DERECHA,
+   canto de hojas a la izquierda y composición colofón sobria.
+   ========================================================= */
+.tapa--contratapa {
+  border-radius: 16px 5px 5px 16px;
+  border: 1px solid rgba(232, 239, 236, 0.12);
+  border-right: 0;
+  /* Termina en noche exacta #0d2227 abajo para fundir los logos al pie */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.016) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(circle at 46% 28%, rgba(138, 92, 246, 0.14) 0%, rgba(19, 153, 176, 0.05) 34%, transparent 64%),
+    linear-gradient(180deg, #0b1e23 0%, #0d2227 58%, var(--cea-noche) 100%);
+  /* Canto de hojas a la izquierda + sombra de contacto sobre la madera */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    inset 2px 0 6px rgba(0, 0, 0, 0.3),
+    -3px 2px 0 0 #ecefe7,
+    -4px 2px 0 0 #c9d4ce,
+    -6px 4px 0 0 #f4f6f0,
+    -7px 4px 0 0 #c1cdc7,
+    -9px 6px 0 0 #09191d,
+    0 2px 6px rgba(24, 14, 7, 0.42),
+    18px 28px 48px -6px rgba(28, 16, 8, 0.56),
+    6px 10px 18px -2px rgba(28, 16, 8, 0.36);
+}
+
+body[data-tema="oscuro"] .tapa--contratapa {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 2px 0 6px rgba(0, 0, 0, 0.45),
+    -3px 2px 0 0 #1f3d45,
+    -4px 2px 0 0 #12282e,
+    -6px 4px 0 0 #264851,
+    -7px 4px 0 0 #12282e,
+    -9px 6px 0 0 #061114,
+    20px 30px 56px -6px rgba(0, 0, 0, 0.72),
+    8px 12px 22px -4px rgba(0, 0, 0, 0.52);
+}
+
+.volteo__cara .tapa--contratapa {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 2px 0 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Lomo a la derecha (tapa cerrada por detrás) */
+.tapa--contratapa .tapa__lomo {
+  inset: 0 0 0 auto;
+  box-shadow:
+    inset -2px 0 3px rgba(255, 255, 255, 0.22),
+    inset 4px 0 7px rgba(0, 0, 0, 0.34),
+    -2px 0 0 rgba(0, 0, 0, 0.42),
+    -4px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Hendidura de bisagra junto al lomo derecho */
+.tapa--contratapa::before {
+  inset: 0 calc(max(12px, min(24px, 4.2cqw)) + 5px) 0 auto;
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.42),
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent
+  );
+}
+
+/* Marco fino en bajo relieve desplazado del lomo derecho */
+.tapa--contratapa::after {
+  inset: 3cqw 7.6cqw 3cqw 3cqw;
+}
+
+.mesa .tapa--contratapa .tapa__interior,
+.tapa--contratapa .tapa__interior {
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  justify-items: center;
+  text-align: center;
+  gap: 3cqw;
+  padding: 6.5cqw 10.5cqw 5.2cqw 6cqw;
+}
+
+.mesa .tapa--contratapa .tapa__simbolo--contratapa,
+.tapa__simbolo--contratapa {
+  width: min(28cqw, 150px);
+  max-inline-size: 32cqb;
+  padding: 4.5%;
+  border-radius: 3.2cqw;
+  opacity: 0.92;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(138, 92, 246, 0.12) 0%,
+    rgba(20, 176, 189, 0.05) 48%,
+    transparent 74%
+  );
+}
+
+.tapa--contratapa .tapa__textos {
+  justify-items: center;
+  gap: 1.5cqw;
+  max-width: 82cqw;
+}
+
+.mesa .tapa--contratapa .tapa__titulo--contratapa,
+.tapa__titulo--contratapa {
+  font-size: clamp(0.98rem, 4.3cqw, 1.56rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.tapa__creditos {
+  margin: 0.4cqw 0 0;
+  font: 400 clamp(0.62rem, 2.3cqw, 0.85rem)/1.45 var(--f-texto);
+  color: #b2c5c1;
+  text-wrap: balance;
+}
+
+.tapa--contratapa .tapa__acciones {
+  justify-content: center;
+  gap: 1.8cqw;
+  padding-top: 0.6cqw;
+}
+
+.tapa__logos--contratapa {
+  width: 100%;
+  justify-content: center;
+  padding-bottom: 0;
+  padding-top: 2.6cqw;
+  border-bottom: 0;
+  border-top: 1px solid rgba(232, 239, 236, 0.14);
+}
+
+.tapa__logos--contratapa img {
+  height: clamp(16px, 5.2cqw, 28px);
+}
+
+.tapa__logos--contratapa .separador {
+  height: clamp(14px, 4.4cqw, 24px);
+}
+
+/* Interior de la tapa dura (guarda pegada con patrón sutil de las 4 piezas CEA) */
+.volteo__tapa-dorso {
+  background-color: #e9ecf1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg opacity='0.14'%3E%3Crect x='20' y='20' width='7' height='7' rx='1.5' fill='%23f37012'/%3E%3Crect x='29' y='20' width='7' height='7' rx='1.5' fill='%230860a0'/%3E%3Crect x='20' y='29' width='7' height='7' rx='1.5' fill='%231399b0'/%3E%3Crect x='29' y='29' width='7' height='7' rx='1.5' fill='%238a5cf6'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #eef0f6 0%, #e4eae8 100%);
+  background-size: 56px 56px, 100% 100%;
+  border-radius: 14px 4px 4px 14px;
+  border: 1px solid color-mix(in srgb, var(--linea) 88%, transparent);
+  box-shadow:
+    inset -18px 0 28px -12px rgba(24, 58, 67, 0.28),
+    inset 0 0 0 10px rgba(13, 34, 39, 0.04);
+}
+
+body[data-tema="oscuro"] .volteo__tapa-dorso {
+  background-color: #122a31;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg opacity='0.22'%3E%3Crect x='20' y='20' width='7' height='7' rx='1.5' fill='%23ffad79'/%3E%3Crect x='29' y='20' width='7' height='7' rx='1.5' fill='%235b78f0'/%3E%3Crect x='20' y='29' width='7' height='7' rx='1.5' fill='%2314b0bd'/%3E%3Crect x='29' y='29' width='7' height='7' rx='1.5' fill='%23a66cf0'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #16333b 0%, #0d2127 100%);
+  border-color: rgba(232, 239, 236, 0.1);
+  box-shadow:
+    inset -18px 0 30px -10px rgba(0, 0, 0, 0.56),
+    inset 0 0 0 10px rgba(0, 0, 0, 0.14);
+}
+
+/* Canto lateral de la tapa dura (4 a 6 px, cartón forrado en noche CEA) */
+.volteo__tapa-canto,
+.volteo__canto-tapa {
+  background-color: var(--cea-noche);
+  background-image: linear-gradient(
+    90deg,
+    #071519 0%,
+    #163740 34%,
+    #0d2227 72%,
+    #061216 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(232, 239, 236, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Barrido de luz sobre la tapa al girar (color e intensidad en claro y oscuro) */
+.mesa .volteo__hoja--tapa .volteo__cara--frente > .volteo__brillo,
+.mesa .volteo__tapa-brillo {
+  background: linear-gradient(
+    102deg,
+    transparent 16%,
+    rgba(250, 251, 247, 0.06) 38%,
+    rgba(250, 251, 247, 0.26) 49%,
+    rgba(138, 92, 246, 0.09) 55%,
+    rgba(13, 34, 39, 0.34) 70%,
+    transparent 92%
+  );
+}
+
+.mesa .volteo__hoja--tapa .volteo__cara--dorso > .volteo__brillo,
+.mesa .volteo__tapa-brillo--dorso {
+  background: linear-gradient(
+    102deg,
+    transparent 12%,
+    rgba(24, 58, 67, 0.24) 30%,
+    rgba(250, 251, 247, 0.36) 52%,
+    rgba(250, 251, 247, 0.08) 64%,
+    transparent 86%
+  );
+}
+
+body[data-tema="oscuro"] .mesa .volteo__hoja--tapa .volteo__cara--frente > .volteo__brillo,
+body[data-tema="oscuro"] .mesa .volteo__tapa-brillo {
+  background: linear-gradient(
+    102deg,
+    transparent 16%,
+    rgba(232, 239, 236, 0.04) 38%,
+    rgba(232, 239, 236, 0.16) 49%,
+    rgba(166, 108, 240, 0.1) 56%,
+    rgba(5, 14, 17, 0.48) 72%,
+    transparent 92%
+  );
+}
+
+body[data-tema="oscuro"] .mesa .volteo__hoja--tapa .volteo__cara--dorso > .volteo__brillo,
+body[data-tema="oscuro"] .mesa .volteo__tapa-brillo--dorso {
+  background: linear-gradient(
+    102deg,
+    transparent 12%,
+    rgba(5, 14, 17, 0.46) 30%,
+    rgba(232, 239, 236, 0.14) 52%,
+    rgba(166, 108, 240, 0.06) 64%,
+    transparent 86%
+  );
+}
+
+/* Rendimiento durante la apertura/cierre de la tapa y volteo:
+   desactivar filtros costosos (filter, mix-blend-mode, backdrop-filter, sombras pesadas) */
+:is(.libro-abriendo, .libro-cerrando) .tapa {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    10px 14px 28px -8px rgba(13, 34, 39, 0.35);
+}
+
+:is(.libro-abriendo, .libro-cerrando) .tapa__simbolo img {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+:is(.libro-abriendo, .libro-cerrando, .libro-volteando) .barra,
+:is(.libro-abriendo, .libro-cerrando, .libro-volteando) .paso__enlace {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* =========================================================
+   3. EL PLIEGO, LOMO, GUARDAS Y CANTOS
+   ========================================================= */
+.volteo__pliego {
+  border-radius: 10px;
+  box-shadow:
+    0 2px 5px rgba(28, 16, 8, 0.34),
+    0 26px 52px -12px rgba(28, 16, 8, 0.48),
+    0 10px 22px -4px rgba(28, 16, 8, 0.28);
+}
+
+body[data-tema="oscuro"] .volteo__pliego {
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.62),
+    0 30px 60px -10px rgba(0, 0, 0, 0.78),
+    0 12px 24px -4px rgba(0, 0, 0, 0.56);
+}
+
+/* Durante el volteo: una sola sombra de contacto en vez de 3 pasadas de blur */
+.libro-volteando .volteo__pliego {
+  box-shadow: 0 20px 40px -10px rgba(28, 16, 8, 0.44);
+}
+
+body[data-tema="oscuro"] .libro-volteando .volteo__pliego {
+  box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.72);
+}
+
+/* Guardas (fondos de página sin artículo) */
+.volteo__guarda {
+  background-color: #ebeef2;
+  background-image:
+    radial-gradient(rgba(116, 68, 230, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, #f0eff7 0%, #e7ece9 100%);
+  background-size: 22px 22px, 100% 100%;
+  border: 1px solid var(--linea);
+}
+
+.volteo__guarda--izquierda {
+  border-radius: 10px 2px 2px 10px;
+  box-shadow: inset -18px 0 26px -14px rgba(24, 58, 67, 0.22);
+}
+
+.volteo__guarda--derecha {
+  border-radius: 2px 10px 10px 2px;
+  box-shadow: inset 18px 0 26px -14px rgba(24, 58, 67, 0.22);
+}
+
+body[data-tema="oscuro"] .volteo__guarda {
+  background-color: #10252b;
+  background-image:
+    radial-gradient(rgba(166, 108, 240, 0.18) 1px, transparent 1px),
+    linear-gradient(180deg, #122a31 0%, #0d2025 100%);
+  border-color: var(--linea);
+}
+
+body[data-tema="oscuro"] .volteo__guarda--izquierda {
+  box-shadow: inset -18px 0 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+body[data-tema="oscuro"] .volteo__guarda--derecha {
+  box-shadow: inset 18px 0 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Cantos de la pila de hojas */
+.volteo__canto {
+  background-color: #edf0e8;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #fafbf7 0 1.5px,
+    #d2dcd6 1.5px 2.5px
+  );
+  border-top: 1px solid #c3cfc9;
+  border-bottom: 1px solid #c3cfc9;
+}
+
+.volteo__canto--izquierdo {
+  border-left: 2px solid var(--cea-noche);
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset -4px 0 8px rgba(24, 58, 67, 0.16);
+}
+
+.volteo__canto--derecho {
+  border-right: 2px solid var(--cea-noche);
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 4px 0 8px rgba(24, 58, 67, 0.16);
+}
+
+body[data-tema="oscuro"] .volteo__canto {
+  background-color: #16333b;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #1e424c 0 1.5px,
+    #0e2329 1.5px 2.5px
+  );
+  border-top-color: #294952;
+  border-bottom-color: #294952;
+}
+
+body[data-tema="oscuro"] .volteo__canto--izquierdo {
+  border-left-color: #050f12;
+  box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.45);
+}
+
+body[data-tema="oscuro"] .volteo__canto--derecho {
+  border-right-color: #050f12;
+  box-shadow: inset 4px 0 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Canal central del lomo */
+.volteo__lomo {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 58, 67, 0) 0%,
+    rgba(24, 58, 67, 0.14) 36%,
+    rgba(13, 34, 39, 0.34) 50%,
+    rgba(24, 58, 67, 0.14) 64%,
+    rgba(24, 58, 67, 0) 100%
+  );
+}
+
+body[data-tema="oscuro"] .volteo__lomo {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.34) 36%,
+    rgba(0, 0, 0, 0.68) 50%,
+    rgba(0, 0, 0, 0.34) 64%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Pista sutil en las esquinas de gesto */
+.volteo__control--esquina {
+  border-radius: 0 0 10px 0;
+  transition: background-color 0.25s var(--cea-curva);
+}
+
+.volteo__control--esquina:hover {
+  background: radial-gradient(
+    circle at 100% 100%,
+    rgba(116, 68, 230, 0.18) 0%,
+    transparent 70%
+  );
+}
+
+.volteo__control--anterior.volteo__control--esquina:hover {
+  background: radial-gradient(
+    circle at 0% 100%,
+    rgba(116, 68, 230, 0.18) 0%,
+    transparent 70%
+  );
+}
+
+/* =========================================================
+   4. LA PÁGINA DE PAPEL (proporción carta 8.5 × 11)
+   Sin scroll interno; tipografía y márgenes escalados con cqw.
+   ========================================================= */
+.pagina {
+  /* Unidad de margen = 1 % del ancho de la HOJA (el motor publica --hoja-u en #paginas).
+     Sin ella, cqw en el padding de la propia página se resolvía contra la pantalla
+     y los márgenes se comían media hoja. */
+  --u: var(--hoja-u, 1cqw);
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 8.5 / 11;
+  container-type: inline-size;
+  overflow: hidden !important;
+  padding: calc(7 * var(--u)) calc(7.8 * var(--u)) calc(6 * var(--u));
+  background-color: var(--hoja);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(24, 58, 67, 0.012) 0 1px,
+      transparent 1px 4px
+    ),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 60%);
+  color: var(--texto);
+  border: 1px solid color-mix(in srgb, var(--linea) 85%, transparent);
+}
+
+body[data-tema="oscuro"] .pagina {
+  background-color: var(--hoja);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(232, 239, 236, 0.014) 0 1px,
+      transparent 1px 4px
+    ),
+    radial-gradient(circle at 50% 0%, rgba(166, 108, 240, 0.04) 0%, transparent 55%);
+}
+
+/* Márgenes asimétricos + sombra del canal del lomo en pliego doble */
+.volteo__pagina--par {
+  border-radius: 10px 2px 2px 10px;
+  padding-right: calc(9.2 * var(--u));
+  box-shadow: inset -20px 0 28px -18px rgba(24, 58, 67, 0.24);
+}
+
+.volteo__pagina--impar {
+  border-radius: 2px 10px 10px 2px;
+  padding-left: calc(9.2 * var(--u));
+  box-shadow: inset 20px 0 28px -18px rgba(24, 58, 67, 0.24);
+}
+
+body[data-tema="oscuro"] .volteo__pagina--par {
+  box-shadow: inset -22px 0 30px -14px rgba(0, 0, 0, 0.56);
+}
+
+body[data-tema="oscuro"] .volteo__pagina--impar {
+  box-shadow: inset 22px 0 30px -14px rgba(0, 0, 0, 0.56);
+}
+
+/* Cornisa (título corrido superior) */
+.pagina:not(.pagina--indice)::before {
+  content: attr(data-titulo);
+  display: block;
+  flex: none;
+  margin-bottom: 3.4cqw;
+  padding-bottom: 1.4cqw;
+  border-bottom: 1px solid color-mix(in srgb, var(--linea) 70%, transparent);
+  font: 500 clamp(0.5rem, 1.85cqw, 0.72rem)/1.2 var(--f-rotulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.volteo__pagina--par:not(.pagina--indice)::before {
+  content: "Cartilla IA para docentes · CEA";
+  text-align: left;
+}
+
+.volteo__pagina--impar:not(.pagina--indice)::before {
+  content: attr(data-titulo);
+  text-align: right;
+}
+
+/* Escala tipográfica proporcional al tamaño real de la hoja */
+.pagina__cabecera {
+  flex: none;
+  margin: 0 0 3.8cqw;
+  padding-bottom: 2.8cqw;
+  border-bottom: 1px solid var(--linea);
+}
+
+.pagina__rotulo {
+  flex-wrap: wrap;
+  row-gap: 1cqw;
+  font-size: clamp(0.54rem, 2cqw, 0.76rem);
+  margin-bottom: 1.8cqw;
+}
+
+.pagina__rotulo::before {
+  width: clamp(8px, 2.5cqw, 12px);
+  height: clamp(8px, 2.5cqw, 12px);
+  flex: none;
+}
+
+.pagina__rotulo .escenario-etiqueta {
+  white-space: nowrap;
+  font-size: clamp(0.5rem, 1.8cqw, 0.68rem);
+  padding: 0.45cqw 1.5cqw 0.45cqw 1.1cqw;
+}
+
+.pagina__titulo {
+  font-size: clamp(1.05rem, 6.2cqw, 2.15rem);
+  line-height: 1.08;
+  margin-bottom: 1.8cqw;
+}
+
+.pagina__pregunta {
+  font-size: clamp(0.76rem, 3.1cqw, 1.1rem);
+  line-height: 1.38;
+}
+
+.pagina__cuerpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(0.78rem, 3.3cqw, 1.06rem);
+  line-height: 1.55;
+}
+
+/* Folio (pie de página anclado al borde inferior) */
+.pagina__pie {
+  flex: none;
+  margin-top: auto;
+  padding-top: 1.8cqw;
+  border-top: 1px solid color-mix(in srgb, var(--linea) 80%, transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2cqw;
+  font: 600 clamp(0.54rem, 1.9cqw, 0.72rem)/1.2 var(--f-rotulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.pagina__pie span:last-child {
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.volteo__pagina--par .pagina__pie {
+  flex-direction: row-reverse;
+}
+
+/* =========================================================
+   5. PÁGINA DE CONTENIDO (.pagina--indice y .tdc)
+   12 entradas + cabecera + folio garantizadas en <= 125cqw (< 129.4cqw).
+   ========================================================= */
+.pagina--indice {
+  padding-top: calc(6.2 * var(--u));
+  padding-bottom: calc(5.4 * var(--u));
+  padding-left: calc(9.2 * var(--u));
+  padding-right: calc(7.8 * var(--u));
+}
+
+/* El índice reparte sus entradas en todo el alto disponible de la hoja */
+.volteo__pliego .pagina--indice .pagina__cuerpo,
+.volteo__cara .pagina--indice .pagina__cuerpo {
+  justify-content: flex-start;
+}
+
+.volteo__pliego .pagina--indice .tdc,
+.volteo__cara .pagina--indice .tdc {
+  flex: 1 1 auto;
+  max-height: 118cqw;
+  grid-auto-rows: 1fr;
+  align-content: stretch;
+  gap: 0.4cqw;
+}
+
+.volteo__pliego .pagina--indice .tdc a,
+.volteo__cara .pagina--indice .tdc a {
+  height: 100%;
+  align-items: center;
+  align-content: center;
+}
+
+.volteo__pliego .pagina--indice .tdc a::after,
+.volteo__cara .pagina--indice .tdc a::after {
+  align-self: center;
+  margin-bottom: 0;
+  margin-top: 0.5em;
+}
+
+.pagina--indice .pagina__cabecera {
+  border-bottom: 2px solid var(--acento);
+  padding-bottom: 2.2cqw;
+  margin-bottom: 2.6cqw;
+}
+
+.pagina--indice .pagina__cabecera::before {
+  content: "Índice general";
+  display: block;
+  margin-bottom: 1cqw;
+  font: 600 clamp(0.52rem, 1.85cqw, 0.72rem)/1.2 var(--f-rotulo);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.pagina--indice .pagina__titulo {
+  font-size: clamp(1.05rem, 5.8cqw, 2rem);
+  margin-bottom: 0;
+}
+
+.tdc {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+  display: grid;
+  gap: 0.55cqw;
+}
+
+.tdc > li {
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+.tdc a {
+  display: grid;
+  grid-template-columns: 4.8cqw auto 1fr auto;
+  align-items: baseline;
+  gap: 1.4cqw;
+  padding: 1.05cqw 1.2cqw;
+  border-radius: 1.6cqw;
+  color: var(--texto);
+  text-decoration: none;
+  transition: background-color 0.2s var(--cea-curva);
+}
+
+.tdc a:hover {
+  background: var(--acento-suave);
+}
+
+.tdc a:hover .tdc__t {
+  color: var(--acento);
+}
+
+/* Puntos guía editoriales hasta el número de página */
+.tdc a::after {
+  content: "";
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: 0.3em;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--texto-2) 55%, transparent);
+}
+
+.tdc__n {
+  grid-column: 1;
+  grid-row: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 4.5cqw;
+  height: 4.2cqw;
+  border-radius: 1.2cqw;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font: 700 clamp(0.54rem, 1.95cqw, 0.76rem)/1 var(--f-rotulo);
+}
+
+.tdc__t {
+  grid-column: 2;
+  grid-row: 1;
+  font: 600 clamp(0.66rem, 2.75cqw, 0.98rem)/1.2 var(--f-texto);
+  color: var(--texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tdc__p {
+  grid-column: 4;
+  grid-row: 1;
+  font: 700 clamp(0.58rem, 2.1cqw, 0.78rem)/1 var(--f-rotulo);
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.6cqw;
+  text-align: right;
+}
+
+/* =========================================================
+   6. PÁGINA VACÍA (.pagina__vacia) Y CONTINUACIÓN (.pagina--continua)
+   ========================================================= */
+.pagina__vacia {
+  margin: auto !important;
+  max-width: 72cqw !important;
+  width: 100%;
+  padding: 5.5cqw 4.5cqw;
+  text-align: center;
+  border: 1.5px dashed color-mix(in srgb, var(--linea) 90%, transparent);
+  border-radius: var(--cea-radio-tarjeta);
+  background: color-mix(in srgb, var(--fondo) 36%, transparent);
+  font: 600 clamp(0.58rem, 2.05cqw, 0.78rem)/1.5 var(--f-rotulo);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.pagina__vacia::before {
+  content: "";
+  display: block;
+  width: clamp(16px, 5.2cqw, 24px);
+  height: clamp(16px, 5.2cqw, 24px);
+  margin: 0 auto 2.8cqw;
+  border-radius: 4px;
+  opacity: 0.55;
+  background: conic-gradient(
+    from 0deg,
+    var(--cea-naranja) 0 90deg,
+    var(--cea-azul) 90deg 180deg,
+    var(--cea-turquesa) 180deg 270deg,
+    var(--cea-violeta) 270deg 360deg
+  );
+}
+
+.pagina--continua .pagina__cuerpo {
+  padding-top: 1.5cqw;
+}
+
+/* =========================================================
+   7. MATERIAL DE NAVEGACIÓN LATERAL (.paso) Y PLIEGUE CURL
+   (La geometría/posición la define Optic en css/volteo.css)
+   ========================================================= */
+.paso__enlace {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hoja) 94%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--linea) 92%, transparent);
+  color: var(--texto);
+  box-shadow: 0 6px 14px -6px rgba(13, 34, 39, 0.24);
+}
+
+.paso__enlace:hover {
+  background: var(--hoja);
+  border-color: var(--acento);
+  color: var(--acento);
+  box-shadow: 0 8px 18px -6px rgba(116, 68, 230, 0.26);
+}
+
+body[data-tema="oscuro"] .paso__enlace {
+  background: color-mix(in srgb, var(--hoja) 92%, transparent);
+  border-color: color-mix(in srgb, var(--linea) 90%, transparent);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.54);
+}
+
+body[data-tema="oscuro"] .paso__enlace:hover {
+  background: var(--hoja);
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* =========================================================
+   RENDIMIENTO EN TIRAS DEL CURL (~90 copias por volteo)
+   Sin texturas de fondo, sin sombras internas ni opacidad por hijo.
+   ========================================================= */
+.volteo__tira .pagina,
+.volteo__tira .volteo__guarda {
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.volteo__tira-dorso > .pagina {
+  background-color: color-mix(in srgb, var(--hoja) 95%, var(--cea-lavanda));
+}
+
+body[data-tema="oscuro"] .volteo__tira-dorso > .pagina {
+  background-color: color-mix(in srgb, var(--hoja) 93%, var(--cea-noche));
+}
+
+/* Luces y sombras de las bandas: color plano (el motor anima opacity) */
+.volteo__luz-tira {
+  background: #ffffff;
+}
+
+.volteo__sombra-tira {
+  background: var(--cea-noche);
+}
+
+body[data-tema="oscuro"] .volteo__luz-tira {
+  background: var(--cea-texto-noche);
+}
+
+body[data-tema="oscuro"] .volteo__sombra-tira {
+  background: #050e11;
+}
+
+/* Respaldo en tema oscuro si se usa .volteo__brillo en el curl */
+body[data-tema="oscuro"] .volteo__hoja--curl .volteo__brillo {
+  background: linear-gradient(
+    90deg,
+    transparent 8%,
+    transparent 22%,
+    rgba(5, 14, 17, 0.42) 33%,
+    rgba(232, 239, 236, 0.24) 49%,
+    rgba(166, 108, 240, 0.12) 55%,
+    rgba(5, 14, 17, 0.48) 67%,
+    transparent 90%
+  );
+}
+
+body[data-tema="oscuro"] .volteo__hoja--curl .volteo__cara--frente > .volteo__brillo {
+  background: linear-gradient(
+    90deg,
+    transparent 12%,
+    rgba(5, 14, 17, 0.58) 49%,
+    rgba(232, 239, 236, 0.16) 52%,
+    transparent 80%
+  );
+}
+
+/* =========================================================
+   8. RESPONSIVO (una sola página < 1100 px)
+   ========================================================= */
+@media (max-width: 1099px) {
+  .volteo__pagina--par,
+  .volteo__pagina--impar {
+    border-radius: 8px;
+    padding: calc(7 * var(--u)) calc(7.4 * var(--u)) calc(6 * var(--u));
+    box-shadow: inset 12px 0 18px -14px rgba(24, 58, 67, 0.2);
+  }
+
+  .volteo__pagina--par .pagina__pie {
+    flex-direction: row;
+  }
+
+  .volteo__pagina--par:not(.pagina--indice)::before {
+    content: attr(data-titulo);
+  }
+}

@@ -1,0 +1,28 @@
+/* Zoom del libro (Claude). Las propiedades `scale` y `translate` se aplican en js/zoom.js. */
+#paginas { transform-origin: 50% 50%; }
+/* Mientras se arrastra o pellizca, capa fija (fluido); al soltar se quita y Chrome
+   vuelve a rasterizar el texto a la escala real (nítido). */
+#paginas.zoom-moviendo { will-change: scale, translate; }
+#paginas.zoom-animado { transition: scale .35s var(--cea-curva), translate .35s var(--cea-curva); }
+#contenido { touch-action: none; }
+body.zoom-activo #contenido { cursor: grab; }
+body.zoom-activo #contenido:active { cursor: grabbing; }
+/* Con zoom no se ofrecen las pistas de esquina ni las flechas laterales */
+body.zoom-activo .volteo__control,
+body.zoom-activo #paginas .paso { pointer-events: none; opacity: 0; transition: opacity .2s; }
+
+.zoom {
+  display: inline-flex; align-items: center; gap: 2px;
+  border: 1.5px solid var(--linea); border-radius: 999px; padding: 2px;
+}
+.zoom .boton--icono { width: 36px; min-height: 36px; border: 0; }
+.zoom__nivel {
+  min-width: 3.6rem; min-height: 36px; padding: 0 .4rem; border: 0; border-radius: 999px;
+  background: transparent; color: var(--texto); cursor: pointer;
+  font: 600 .78rem/1 var(--f-rotulo); letter-spacing: .04em; font-variant-numeric: tabular-nums;
+}
+.zoom__nivel:hover { color: var(--acento); }
+body.zoom-activo .zoom { border-color: var(--acento); }
+@media (max-width: 520px) { .zoom__nivel { display: none; } }
+@media (prefers-reduced-motion: reduce) { #paginas.zoom-animado { transition: none; } }
+@media print { .zoom { display: none !important; } #paginas { scale: none !important; translate: none !important; } }

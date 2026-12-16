@@ -1,0 +1,280 @@
+.interactivo {
+  color: var(--texto, var(--cea-tinta));
+  min-inline-size: 0;
+}
+
+body[data-tema="oscuro"] .interactivo {
+  color-scheme: dark;
+}
+
+.interactivo__flujo,
+.interactivo__preguntas,
+.interactivo__editor,
+.interactivo__checklist {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.interactivo fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--linea, var(--cea-linea));
+  border-radius: var(--cea-radio-tarjeta);
+}
+
+.interactivo legend,
+.interactivo__destacado,
+.interactivo__campo > label {
+  font-weight: 700;
+}
+
+.interactivo .interactivo__preguntas {
+  margin-block: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.interactivo__campo {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.35rem;
+}
+
+.interactivo :is(select, textarea) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: calc(var(--cea-radio-tarjeta) / 2);
+  background-color: var(--hoja, var(--cea-papel));
+  color: var(--texto, var(--cea-tinta));
+  font: inherit;
+  scroll-margin-block: 1rem;
+}
+
+.interactivo textarea {
+  resize: vertical;
+}
+
+.interactivo__acciones,
+.interactivo__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.interactivo__boton {
+  box-sizing: border-box;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: 0.45rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background-color: var(--hoja, var(--cea-papel));
+  color: var(--texto, var(--cea-tinta));
+  font: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.interactivo__boton:hover {
+  text-decoration: underline;
+}
+
+.interactivo :is(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid var(--foco, var(--cea-violeta-dia));
+  outline-offset: 3px;
+}
+
+.interactivo a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--acento, var(--cea-violeta-dia));
+  text-underline-offset: 0.17em;
+  overflow-wrap: anywhere;
+}
+
+.interactivo__estado {
+  margin: 0;
+}
+
+.interactivo__resultado {
+  margin-block: 0.5rem 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid var(--cea-violeta);
+}
+
+.interactivo__resultado > p,
+.interactivo__resultado > ul {
+  margin-block: 0 0.35rem;
+}
+
+.interactivo .interactivo__checklist,
+.interactivo .interactivo__estrategias,
+.interactivo .interactivo__tarjetas {
+  padding: 0;
+  list-style: none;
+}
+
+.interactivo__checklist {
+  margin: 0 0 0.65rem;
+  gap: 0;
+}
+
+.interactivo__casilla,
+.interactivo__nivel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.interactivo__casilla {
+  align-items: baseline;
+  padding-block: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.interactivo__casilla input,
+.interactivo__nivel input {
+  flex: none;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  margin: 0;
+  accent-color: var(--acento, var(--cea-violeta-dia));
+}
+
+.interactivo__nivel {
+  padding-inline: 0.65rem;
+  border: 1px solid var(--linea, var(--cea-linea));
+  border-radius: 999px;
+}
+
+.interactivo__nivel input:checked + span {
+  font-weight: 700;
+}
+
+.interactivo--checklist > .interactivo__acciones {
+  margin-block-start: 0.55rem;
+}
+
+.interactivo__filtros,
+.interactivo__estrategias,
+.interactivo__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+}
+
+.interactivo__filtros {
+  margin-block-end: 0.65rem;
+}
+
+.interactivo__estrategias,
+.interactivo__tarjetas {
+  margin-block: 0.65rem 0;
+}
+
+.interactivo__estrategias > li,
+.interactivo__tarjeta {
+  min-inline-size: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--linea, var(--cea-linea));
+  border-radius: var(--cea-radio-tarjeta);
+  overflow-wrap: anywhere;
+}
+
+.interactivo__estrategias > li > p {
+  margin-block: 0.25rem;
+}
+
+.interactivo__estrategias a {
+  font-weight: 700;
+}
+
+.interactivo__tarjeta {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.75rem;
+}
+
+.interactivo .interactivo__tarjeta > h3,
+.interactivo__cara > p {
+  margin: 0;
+}
+
+.interactivo__tarjeta > button {
+  justify-self: start;
+}
+
+.interactivo__caras {
+  perspective: 30rem;
+}
+
+.interactivo__tarjeta--animada .interactivo__cara:not([hidden]) {
+  animation: interactivo-voltear 280ms var(--cea-curva) both;
+}
+
+@keyframes interactivo-voltear {
+  from {
+    transform: rotateY(-70deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.interactivo__copia-prompt {
+  margin-block: 0.65rem 0;
+}
+
+.interactivo [hidden],
+.interactivo__solo-impresion {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactivo__tarjeta--animada .interactivo__cara:not([hidden]) {
+    animation: none;
+  }
+}
+
+@media print {
+  body[data-tema="oscuro"] .interactivo {
+    color-scheme: light;
+  }
+
+  .interactivo__acciones,
+  .interactivo__estado:not(.interactivo__caras, .interactivo__resultado),
+  .interactivo__copia-manual,
+  .interactivo__tarjeta > button,
+  .se-imprime > .interactivo__editor {
+    display: none !important;
+  }
+
+  .interactivo.se-imprime > .interactivo__solo-impresion {
+    display: block;
+  }
+
+  .interactivo__resumen > dt {
+    margin-block-start: 0.65rem;
+    font-weight: 700;
+    break-after: avoid;
+  }
+
+  .interactivo__resumen > dd {
+    min-block-size: 1.4em;
+    margin-inline-start: 0;
+    border-block-end: 1px solid var(--cea-linea);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

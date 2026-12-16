@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1344, initial-scale=1.0" />
+  <title>Ciclo de planeación con IA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1344px;
+      height: 400px;
+      background: #ffffff;
+      color: #182026;
+      font-family: "Segoe UI", Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    svg {
+      display: block;
+      width: 1344px;
+      height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1344 400" width="1344" height="400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M0,1 L9,5 L0,9 Z" fill="#aba79d" />
+      </marker>
+    </defs>
+
+    <rect width="1344" height="400" fill="#ffffff" />
+
+    <!-- Title -->
+    <text x="42" y="50" font-size="27" font-weight="700" fill="#182026">La IA entra desde el paso 2 y la validación decide si se avanza</text>
+
+    <!-- Bracket / line "con apoyo de IA" over steps 2 to 4 -->
+    <text x="820" y="96" text-anchor="middle" font-size="18.5" font-weight="500" fill="#52524c">con apoyo de IA</text>
+    <line x1="360" y1="108" x2="1280" y2="108" stroke="#dedcd6" stroke-width="2" />
+
+    <!-- Step 1 -->
+    <rect x="40" y="128" width="276" height="100" rx="16" fill="#ffffff" stroke="#b5b2a8" stroke-width="2" />
+    <text x="178" y="169" text-anchor="middle" font-size="22" font-weight="700" fill="#182026">1. Definir</text>
+    <text x="178" y="201" text-anchor="middle" font-size="18.5" font-weight="400" fill="#52524c">el docente, sin IA</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="316" y1="178" x2="356" y2="178" stroke="#aba79d" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Step 2 -->
+    <rect x="360" y="128" width="276" height="100" rx="16" fill="#ffffff" stroke="#b5b2a8" stroke-width="2" />
+    <text x="498" y="169" text-anchor="middle" font-size="22" font-weight="700" fill="#182026">2. Contextualizar</text>
+    <text x="498" y="201" text-anchor="middle" font-size="18.5" font-weight="400" fill="#52524c">contexto y preguntas</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="636" y1="178" x2="676" y2="178" stroke="#aba79d" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Step 3 -->
+    <rect x="680" y="128" width="276" height="100" rx="16" fill="#ffffff" stroke="#b5b2a8" stroke-width="2" />
+    <text x="818" y="169" text-anchor="middle" font-size="22" font-weight="700" fill="#182026">3. Co-diseñar</text>
+    <text x="818" y="201" text-anchor="middle" font-size="18.5" font-weight="400" fill="#52524c">partes y alternativas</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <line x1="956" y1="178" x2="996" y2="178" stroke="#aba79d" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Step 4 (highlighted) -->
+    <rect x="1000" y="128" width="280" height="100" rx="16" fill="#e9f2fc" stroke="#1c6ce0" stroke-width="3" />
+    <text x="1140" y="169" text-anchor="middle" font-size="22" font-weight="700" fill="#182026">4. Validar y ajustar</text>
+    <text x="1140" y="201" text-anchor="middle" font-size="18.5" font-weight="400" fill="#46515c">lista de verificación</text>
+
+    <!-- Return arrow 1: Step 4 -> Step 3 -->
+    <path d="M 1106 228 L 1106 274 L 818 274 L 818 232" fill="none" stroke="#aba79d" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="996" y="262" text-anchor="middle" font-size="18.5" font-weight="500" fill="#474742">no pasa: rehacer</text>
+
+    <!-- Return arrow 2: Step 4 -> Step 1 -->
+    <path d="M 1178 228 L 1178 334 L 178 334 L 178 232" fill="none" stroke="#aba79d" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="510" y="322" text-anchor="middle" font-size="18.5" font-weight="500" fill="#474742">el RA es impreciso: redefinir</text>
+  </svg>
+</body>
+</html>

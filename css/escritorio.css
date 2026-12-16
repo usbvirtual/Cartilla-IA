@@ -1,0 +1,256 @@
+/* =========================================================
+   Cartilla IA para docentes — escritorio de madera y objetos
+   Responsable: Antigravity (Magneto). Marca: CEA (MARCA.md).
+   Cargado después de css/libro-fisico.css.
+   Superficie de madera procedural (CSS + SVG inline liviano),
+   luz cálida de lámpara y objetos cenitales en los márgenes.
+   ========================================================= */
+
+/* =========================================================
+   1. SUPERFICIE DE MADERA EN .mesa (claro y oscuro)
+   ========================================================= */
+.mesa {
+  position: relative;
+  /* Roble cálido editorial: contrasta con el papel (#fafbf7) y con la tapa noche (#0d2227) */
+  background-color: #b78f67;
+  background-image:
+    /* Viñeta suave en los bordes del escritorio */
+    radial-gradient(
+      ellipse 88% 82% at 50% 48%,
+      rgba(255, 244, 224, 0.14) 0%,
+      rgba(74, 48, 28, 0.08) 58%,
+      rgba(38, 22, 11, 0.42) 100%
+    ),
+    /* Juntas sutiles entre tablones horizontales de madera */
+    repeating-linear-gradient(
+      180deg,
+      rgba(56, 34, 18, 0.16) 0 1px,
+      rgba(255, 236, 208, 0.09) 1px 2px,
+      transparent 2px 132px
+    ),
+    /* Vetas largas y variaciones cálidas de tono */
+    repeating-linear-gradient(
+      180deg,
+      rgba(130, 86, 48, 0.08) 0 9px,
+      transparent 9px 23px,
+      rgba(222, 186, 146, 0.09) 23px 31px,
+      transparent 31px 54px,
+      rgba(104, 66, 36, 0.07) 54px 61px,
+      transparent 61px 96px
+    ),
+    /* Grano fino de madera en SVG vectorial liviano (sin fotos pesadas) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120' viewBox='0 0 320 120'%3E%3Cg fill='none' stroke='%234a2d16' stroke-opacity='0.11' stroke-width='1.1'%3E%3Cpath d='M0 10 Q80 6 160 11 T320 9'/%3E%3Cpath d='M0 24 Q95 28 190 22 T320 25'/%3E%3Cpath d='M0 39 Q70 35 150 41 T320 38'/%3E%3Cpath d='M0 55 Q110 59 210 53 T320 56'/%3E%3Cpath d='M0 71 Q85 67 175 73 T320 70'/%3E%3Cpath d='M0 88 Q100 92 200 86 T320 89'/%3E%3Cpath d='M0 105 Q75 101 165 107 T320 104'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff1dc' stroke-opacity='0.08' stroke-width='0.9'%3E%3Cpath d='M0 16 Q90 19 180 14 T320 17'/%3E%3Cpath d='M0 47 Q80 44 170 49 T320 46'/%3E%3Cpath d='M0 79 Q95 82 195 77 T320 80'/%3E%3Cpath d='M0 113 Q85 110 175 115 T320 112'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, #c29a71 0%, #b38961 48%, #9c724d 100%);
+  background-size: 100% 100%, 100% 132px, 100% 96px, 320px 120px, 100% 100%;
+  background-position: center, 0 0, 0 0, 0 0, center;
+}
+
+/* Escritorio de noche: nogal oscuro con la lámpara como luz principal */
+body[data-tema="oscuro"] .mesa {
+  background-color: #211610;
+  background-image:
+    radial-gradient(
+      ellipse 84% 78% at 50% 46%,
+      rgba(255, 205, 145, 0.08) 0%,
+      rgba(16, 10, 7, 0.45) 54%,
+      rgba(6, 4, 3, 0.84) 100%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.34) 0 1px,
+      rgba(255, 218, 178, 0.04) 1px 2px,
+      transparent 2px 132px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(62, 40, 26, 0.14) 0 10px,
+      transparent 10px 26px,
+      rgba(12, 7, 4, 0.22) 26px 38px,
+      transparent 38px 66px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120' viewBox='0 0 320 120'%3E%3Cg fill='none' stroke='%23000000' stroke-opacity='0.28' stroke-width='1.1'%3E%3Cpath d='M0 10 Q80 6 160 11 T320 9'/%3E%3Cpath d='M0 24 Q95 28 190 22 T320 25'/%3E%3Cpath d='M0 39 Q70 35 150 41 T320 38'/%3E%3Cpath d='M0 55 Q110 59 210 53 T320 56'/%3E%3Cpath d='M0 71 Q85 67 175 73 T320 70'/%3E%3Cpath d='M0 88 Q100 92 200 86 T320 89'/%3E%3Cpath d='M0 105 Q75 101 165 107 T320 104'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f5d4aa' stroke-opacity='0.045' stroke-width='0.9'%3E%3Cpath d='M0 16 Q90 19 180 14 T320 17'/%3E%3Cpath d='M0 47 Q80 44 170 49 T320 46'/%3E%3Cpath d='M0 79 Q95 82 195 77 T320 80'/%3E%3Cpath d='M0 113 Q85 110 175 115 T320 112'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, #2d1f17 0%, #20150f 52%, #140d09 100%);
+  background-size: 100% 100%, 100% 132px, 100% 66px, 320px 120px, 100% 100%;
+}
+
+/* Asegurar que la tapa y el libro queden siempre sobre la capa decorativa */
+#mesa > .tapa,
+#mesa > .libro {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   2. CAPA DECORATIVA (.escritorio) Y LUZ DE LÁMPARA
+   ========================================================= */
+.escritorio {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Luz cálida de lámpara que cae suavemente sobre la zona central del libro */
+.escritorio__luz {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 64% 58% at 50% 45%,
+      rgba(255, 246, 226, 0.32) 0%,
+      rgba(255, 233, 194, 0.14) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      circle at 18% 8%,
+      rgba(255, 242, 212, 0.24) 0%,
+      transparent 44%
+    );
+}
+
+body[data-tema="oscuro"] .escritorio__luz {
+  background:
+    radial-gradient(
+      ellipse 62% 56% at 50% 46%,
+      rgba(255, 216, 158, 0.22) 0%,
+      rgba(222, 160, 92, 0.1) 42%,
+      rgba(8, 5, 4, 0.26) 76%,
+      rgba(4, 3, 2, 0.54) 100%
+    ),
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(255, 208, 144, 0.18) 0%,
+      transparent 40%
+    );
+}
+
+/* =========================================================
+   3. OBJETOS DECORATIVOS EN LOS MÁRGENES DEL ESCRITORIO
+   Posicionados en las esquinas y bordes laterales, parcialmente
+   fuera del encuadre, sin invadir nunca el libro, las flechas
+   laterales (#paginas .paso) ni la barra superior (.barra).
+   ========================================================= */
+.escritorio__objeto {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  contain: layout style paint;
+  pointer-events: none;
+  /* Sin animaciones ni filtros dinámicos */
+}
+
+/* Atenuación estática en modo noche para integrar objetos a la penumbra cálida */
+body[data-tema="oscuro"] .escritorio__objeto {
+  opacity: 0.78;
+}
+
+/* Esquina superior izquierda: planta vista desde arriba */
+.escritorio__objeto--planta {
+  top: calc(var(--barra-alto, 60px) + 24px);
+  left: clamp(-68px, -3.4vw, -36px);
+  width: clamp(142px, 11.4vw, 206px);
+  aspect-ratio: 1;
+  background-image: url("../assets/escritorio/planta.svg");
+  transform: rotate(-8deg);
+}
+
+/* Margen medio-inferior izquierdo (debajo de la flecha anterior): gafas */
+.escritorio__objeto--gafas {
+  bottom: 24%;
+  left: clamp(-46px, -2.2vw, -22px);
+  width: clamp(128px, 10.5vw, 186px);
+  aspect-ratio: 152 / 77;
+  background-image: url("../assets/escritorio/gafas.svg");
+  transform: rotate(-16deg);
+}
+
+/* Esquina inferior izquierda: libreta parcialmente recortada */
+.escritorio__objeto--libreta {
+  bottom: clamp(-76px, -4.4vw, -42px);
+  left: clamp(-62px, -3vw, -32px);
+  width: clamp(150px, 12.5vw, 226px);
+  aspect-ratio: 180 / 216;
+  background-image: url("../assets/escritorio/libreta.svg");
+  transform: rotate(11deg);
+}
+
+/* Esquina superior derecha: taza de café */
+.escritorio__objeto--taza {
+  top: calc(var(--barra-alto, 60px) + 32px);
+  right: clamp(-58px, -3vw, -30px);
+  width: clamp(134px, 10.8vw, 194px);
+  aspect-ratio: 165 / 158;
+  background-image: url("../assets/escritorio/taza.svg");
+  transform: rotate(14deg);
+}
+
+/* Margen medio-inferior derecho (debajo de la flecha siguiente): notas CEA */
+.escritorio__objeto--notas {
+  bottom: 23%;
+  right: clamp(-54px, -2.6vw, -26px);
+  width: clamp(136px, 11vw, 198px);
+  aspect-ratio: 160 / 134;
+  background-image: url("../assets/escritorio/notas.svg");
+  transform: rotate(-7deg);
+}
+
+/* Esquina inferior derecha: lápices y resaltadores */
+.escritorio__objeto--lapices {
+  bottom: clamp(-14px, -0.8vw, -6px);
+  right: clamp(-68px, -3.5vw, -30px);
+  width: clamp(148px, 11.2vw, 196px);
+  aspect-ratio: 190 / 87;
+  background-image: url("../assets/escritorio/lapices.svg");
+  transform: rotate(-13deg);
+}
+
+/* =========================================================
+   4. RESPONSIVO: despejar cuando se estrecha la mesa
+   ========================================================= */
+@media (max-width: 1340px) {
+  .escritorio__objeto--gafas,
+  .escritorio__objeto--notas {
+    display: none;
+  }
+
+  .escritorio__objeto--planta {
+    left: -58px;
+    width: 146px;
+  }
+
+  .escritorio__objeto--taza {
+    right: -52px;
+    width: 136px;
+  }
+
+  .escritorio__objeto--libreta {
+    left: -58px;
+    bottom: -64px;
+    width: 148px;
+  }
+
+  .escritorio__objeto--lapices {
+    right: -46px;
+    bottom: -26px;
+    width: 152px;
+  }
+}
+
+/* Por debajo de 1100 px (tableta vertical y móvil): solo madera cálida y luz */
+@media (max-width: 1099px) {
+  .escritorio__objeto {
+    display: none;
+  }
+}
+
+/* En pantallas muy bajas, ocultar los objetos medios para respetar las flechas */
+@media (max-height: 680px) {
+  .escritorio__objeto--gafas,
+  .escritorio__objeto--notas {
+    display: none;
+  }
+}

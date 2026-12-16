@@ -1,0 +1,851 @@
+/* =========================================================
+   Cartilla IA para docentes — capa visual de contenidos
+   Responsable: Antigravity. Contrato: docs/contrato-visual.md.
+   Marca CEA: tinta #183a43, papel #fafbf7, sin sombras,
+   radio ~0.9em. Todo en em o cqw (salvo bordes 1–2 px y
+   radio 999px en píldoras), sin alturas fijas.
+   ========================================================= */
+
+/* =========================================================
+   1. CABECERA DE APARTADO Y FICHA (número grande + escenario)
+   ========================================================= */
+html body .pagina--fluida .pagina__cabecera {
+  position: relative;
+  padding-bottom: 2.2cqw;
+  margin-bottom: 2.9cqw;
+  border-bottom: 2px solid color-mix(in srgb, var(--esc-color, var(--cea-azul-dia, #06538c)) 28%, var(--linea));
+}
+
+html body .pagina--fluida .pagina__cabecera:has(.pagina__numero) .pagina__titulo,
+html body .pagina--fluida .pagina__cabecera:has(.pagina__numero) .pagina__pregunta {
+  padding-right: 13cqw;
+}
+
+html body .pagina--fluida .pagina__numero {
+  position: absolute;
+  top: -0.6cqw;
+  right: 0;
+  font: 700 13.5cqw/0.86 var(--f-titulo);
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--esc-color, var(--cea-azul-dia, #06538c)) 15%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__numero {
+  color: color-mix(in srgb, var(--esc-color, var(--cea-azul-noche, #5b78f0)) 22%, transparent);
+}
+
+/* Armonía cromática en cabecera de ficha según escenario */
+html body .pagina--fluida[data-escenario] .pagina__rotulo {
+  color: var(--esc-color, var(--acento));
+}
+
+html body .pagina--fluida[data-escenario] .pagina__rotulo::before {
+  background: var(--esc-color, var(--acento));
+}
+
+html body .pagina--fluida[data-escenario] .pagina__pregunta::before {
+  color: var(--esc-color, var(--acento));
+}
+
+/* Etiqueta de escenario en fichas */
+html body .pagina--fluida .etiqueta-escenario {
+  --esc-color: var(--cea-azul-dia, #06538c);
+  --esc-fondo: color-mix(in srgb, var(--esc-color) 9%, var(--hoja));
+  --esc-borde: color-mix(in srgb, var(--esc-color) 38%, var(--linea));
+  --esc-icono: none;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9cqw;
+  margin: 0 0 1.3cqw;
+  padding: 0.55cqw 1.75cqw 0.55cqw 1.35cqw;
+  border-radius: 999px;
+  border: 1px solid var(--esc-borde);
+  background: var(--esc-fondo);
+  color: var(--texto);
+  font: 600 1.85cqw/1.15 var(--f-rotulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html body .pagina--fluida .etiqueta-escenario::before {
+  content: "";
+  width: 2.3cqw;
+  height: 2.3cqw;
+  flex: none;
+  background-color: var(--esc-color);
+  -webkit-mask: var(--esc-icono) center / contain no-repeat;
+  mask: var(--esc-icono) center / contain no-repeat;
+}
+
+html body .pagina--fluida .etiqueta-escenario[data-escenario="docente"] {
+  --esc-color: var(--cea-naranja-dia, #d95f06);
+  --esc-fondo: color-mix(in srgb, var(--cea-naranja-dia, #d95f06) 10%, var(--hoja));
+  --esc-borde: color-mix(in srgb, var(--cea-naranja-dia, #d95f06) 40%, var(--linea));
+  --esc-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .etiqueta-escenario[data-escenario="aula"] {
+  --esc-color: var(--cea-violeta-dia, #7444e6);
+  --esc-fondo: var(--cea-lavanda, #eeebf8);
+  --esc-borde: color-mix(in srgb, var(--cea-violeta-dia, #7444e6) 38%, var(--linea));
+  --esc-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3 19v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M17 14.5a3.5 3.5 0 0 1 4 3.5v1'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .etiqueta-escenario[data-escenario="estudiante"] {
+  --esc-color: var(--cea-turquesa-dia, #0b7d90);
+  --esc-fondo: var(--cea-menta, #e8f2e9);
+  --esc-borde: color-mix(in srgb, var(--cea-turquesa-dia, #0b7d90) 38%, var(--linea));
+  --esc-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10l10-5 10 5-10 5-10-5ZM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 10v6'/%3E%3C/svg%3E");
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .etiqueta-escenario[data-escenario="docente"] {
+  --esc-color: var(--cea-naranja-noche, #ffad79);
+  --esc-fondo: color-mix(in srgb, var(--cea-naranja, #f37012) 16%, var(--hoja));
+  --esc-borde: color-mix(in srgb, var(--esc-color) 46%, var(--linea));
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .etiqueta-escenario[data-escenario="aula"] {
+  --esc-color: var(--cea-violeta-noche, #a66cf0);
+  --esc-fondo: var(--acento-suave, #241f3d);
+  --esc-borde: color-mix(in srgb, var(--esc-color) 46%, var(--linea));
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .etiqueta-escenario[data-escenario="estudiante"] {
+  --esc-color: var(--cea-turquesa-noche, #14b0bd);
+  --esc-fondo: color-mix(in srgb, var(--esc-color) 16%, var(--hoja));
+  --esc-borde: color-mix(in srgb, var(--esc-color) 46%, var(--linea));
+}
+
+/* =========================================================
+   2. AIRE GENERAL, OBJETIVO, RÓTULOS Y TABLAS (claro + oscuro)
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido h2 {
+  margin-top: 1.25em;
+  padding-bottom: 0.22em;
+  border-bottom: 1px solid color-mix(in srgb, var(--cea-azul-dia, #06538c) 22%, var(--linea));
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido h2 {
+  border-bottom-color: color-mix(in srgb, var(--cea-azul-noche, #5b78f0) 32%, var(--linea));
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido h3 {
+  margin-top: 1.05em;
+  color: var(--cea-tinta, #183a43);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido h3 {
+  color: var(--texto);
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .objetivo {
+  border-radius: 0 0.9em 0.9em 0;
+  padding: 0.7em 1em;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .objetivo {
+  border-left-color: var(--cea-violeta-noche, #a66cf0);
+  background: color-mix(in srgb, var(--cea-violeta-noche, #a66cf0) 14%, var(--hoja));
+  color: var(--texto);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .rotulo-prompt,
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .rotulo-resultado {
+  color: var(--cea-turquesa-noche, #14b0bd);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ficha__prompt {
+  background: color-mix(in srgb, var(--cea-noche, #0d2227) 55%, var(--hoja));
+  border-color: var(--linea);
+  color: var(--texto);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla th {
+  background: color-mix(in srgb, var(--cea-azul-noche, #5b78f0) 24%, var(--cea-noche, #0d2227));
+  color: var(--cea-texto-noche, #e8efec);
+  border-bottom: 2px solid var(--cea-azul-noche, #5b78f0);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--linea) 26%, transparent);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .boton--recurso {
+  background: var(--cea-turquesa-noche, #14b0bd);
+  color: var(--cea-noche, #0d2227);
+}
+
+/* =========================================================
+   3. RECUADROS (color fijo por tipo + ícono 1.1em + tema oscuro)
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido .recuadro {
+  --rec-color: var(--cea-azul-dia, #06538c);
+  --rec-icono: none;
+  border-radius: 0.9em;
+  background: color-mix(in srgb, var(--rec-color) 7%, var(--hoja));
+  border-color: color-mix(in srgb, var(--rec-color) 32%, var(--linea));
+  border-left-color: var(--rec-color);
+  break-inside: avoid;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .recuadro__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--texto);
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .recuadro__titulo::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  background-color: var(--rec-color);
+  -webkit-mask: var(--rec-icono) center / contain no-repeat;
+  mask: var(--rec-icono) center / contain no-repeat;
+}
+
+/* Correspondencia fija CEA por tipo (claro) */
+html body .pagina--fluida .pagina__cuerpo.contenido .recuadro--clase {
+  --rec-color: var(--cea-azul-dia, #06538c);
+  --rec-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M8 20h8M12 16v4M7 9h6M7 12h4'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .recuadro--etico {
+  --rec-color: var(--cea-naranja-dia, #d95f06);
+  --rec-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M5 7h14M7 21h10M5 7l-2.5 6a3 3 0 0 0 5 0L5 7ZM19 7l-2.5 6a3 3 0 0 0 5 0L19 7Z'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .recuadro--probar {
+  --rec-color: var(--cea-violeta-dia, #7444e6);
+  --rec-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3M7.5 15h9'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .recuadro--declaracion {
+  --rec-color: var(--cea-turquesa-dia, #0b7d90);
+  --rec-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z'/%3E%3Cpath d='M14 2v6h6M9 15l2 2 4-4'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .recuadro--guia {
+  --rec-color: var(--cea-turquesa-dia, #0b7d90);
+  --rec-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpolygon points='16 8 14 14 8 16 10 10 16 8'/%3E%3C/svg%3E");
+}
+
+/* Tema oscuro para recuadros (tonos noche CEA) */
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .recuadro {
+  background: color-mix(in srgb, var(--rec-color) 13%, var(--hoja));
+  border-color: color-mix(in srgb, var(--rec-color) 42%, var(--linea));
+  border-left-color: var(--rec-color);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .recuadro--clase {
+  --rec-color: var(--cea-azul-noche, #5b78f0);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .recuadro--etico {
+  --rec-color: var(--cea-naranja-noche, #ffad79);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .recuadro--probar {
+  --rec-color: var(--cea-violeta-noche, #a66cf0);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .recuadro--declaracion,
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .recuadro--guia {
+  --rec-color: var(--cea-turquesa-noche, #14b0bd);
+}
+
+/* =========================================================
+   4. TARJETAS (.tarjetas / .tarjeta[data-i="1|2|3|4"])
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7em;
+  margin-top: 0.85em;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjetas[data-n="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65em;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjetas.tarjetas--lista {
+  grid-template-columns: 1fr;
+  gap: 0.55em;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjetas[data-n="5"]:not(.tarjetas--lista) > .tarjeta:last-child {
+  grid-column: 1 / -1;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjeta {
+  --tarjeta-acento: var(--cea-azul-dia, #06538c);
+  padding: 0.68em 0.85em 0.72em;
+  border-radius: 0.9em;
+  border: 1px solid color-mix(in srgb, var(--tarjeta-acento) 26%, var(--linea));
+  border-top: 2px solid var(--tarjeta-acento);
+  background: color-mix(in srgb, var(--tarjeta-acento) 5%, var(--hoja));
+  break-inside: avoid;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjeta[data-i="1"] { --tarjeta-acento: var(--cea-azul-dia, #06538c); }
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjeta[data-i="2"] { --tarjeta-acento: var(--cea-turquesa-dia, #0b7d90); }
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjeta[data-i="3"] { --tarjeta-acento: var(--cea-violeta-dia, #7444e6); }
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjeta[data-i="4"] { --tarjeta-acento: var(--cea-naranja-dia, #d95f06); }
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjetas--lista .tarjeta {
+  border-top-width: 1px;
+  border-left: 0.28em solid var(--tarjeta-acento);
+  border-radius: 0 0.9em 0.9em 0;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjeta__titulo {
+  margin: 0 0 0.25em;
+  font: 700 0.95em/1.25 var(--f-titulo);
+  color: var(--tarjeta-acento);
+  text-align: left;
+  hyphens: none;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tarjeta__texto {
+  margin: 0;
+  font-size: 0.89em;
+  line-height: 1.42;
+  color: var(--texto);
+  text-align: left;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tarjeta {
+  --tarjeta-acento: var(--cea-azul-noche, #5b78f0);
+  background: color-mix(in srgb, var(--tarjeta-acento) 11%, var(--hoja));
+  border-color: color-mix(in srgb, var(--tarjeta-acento) 38%, var(--linea));
+  border-top-color: var(--tarjeta-acento);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tarjeta[data-i="1"] { --tarjeta-acento: var(--cea-azul-noche, #5b78f0); }
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tarjeta[data-i="2"] { --tarjeta-acento: var(--cea-turquesa-noche, #14b0bd); }
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tarjeta[data-i="3"] { --tarjeta-acento: var(--cea-violeta-noche, #a66cf0); }
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tarjeta[data-i="4"] { --tarjeta-acento: var(--cea-naranja-noche, #ffad79); }
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tarjetas--lista .tarjeta {
+  border-top-color: color-mix(in srgb, var(--tarjeta-acento) 38%, var(--linea));
+  border-left-color: var(--tarjeta-acento);
+}
+
+/* =========================================================
+   5. CICLO DE 4 PASOS (.ciclo / .ciclo__paso)
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo {
+  list-style: none;
+  padding: 0;
+  margin: 0.9em 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.72em;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso {
+  --paso-color: var(--cea-azul-dia, #06538c);
+  margin: 0;
+  padding: 0.72em 0.85em 0.78em;
+  border-radius: 0.9em;
+  border: 1px solid color-mix(in srgb, var(--paso-color) 32%, var(--linea));
+  background: color-mix(in srgb, var(--paso-color) 6%, var(--hoja));
+  display: grid;
+  grid-template-columns: 1.75em 1fr;
+  column-gap: 0.55em;
+  row-gap: 0.25em;
+  align-items: start;
+  break-inside: avoid;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso:nth-child(4n + 1) { --paso-color: var(--cea-azul-dia, #06538c); }
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso:nth-child(4n + 2) { --paso-color: var(--cea-turquesa-dia, #0b7d90); }
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso:nth-child(4n + 3) { --paso-color: var(--cea-violeta-dia, #7444e6); }
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso:nth-child(4n + 4) { --paso-color: var(--cea-naranja-dia, #d95f06); }
+
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo__num {
+  grid-row: 1;
+  grid-column: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 999px;
+  background: var(--paso-color);
+  color: #fff;
+  font: 700 0.84em/1 var(--f-titulo);
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo__titulo {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+  margin: 0;
+  font: 700 0.96em/1.2 var(--f-titulo);
+  color: var(--paso-color);
+  text-align: left;
+  hyphens: none;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .ciclo__texto {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin: 0.15em 0 0;
+  font-size: 0.87em;
+  line-height: 1.42;
+  color: var(--texto);
+  text-align: left;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso:nth-child(4n + 1) { --paso-color: var(--cea-azul-noche, #5b78f0); }
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso:nth-child(4n + 2) { --paso-color: var(--cea-turquesa-noche, #14b0bd); }
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso:nth-child(4n + 3) { --paso-color: var(--cea-violeta-noche, #a66cf0); }
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso:nth-child(4n + 4) { --paso-color: var(--cea-naranja-noche, #ffad79); }
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ciclo__paso {
+  background: color-mix(in srgb, var(--paso-color) 11%, var(--hoja));
+  border-color: color-mix(in srgb, var(--paso-color) 40%, var(--linea));
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ciclo__num {
+  color: var(--cea-noche, #0d2227);
+}
+
+/* =========================================================
+   6. PASOS NUMERADOS EN LÍNEA DE TIEMPO (.pasos — continuo)
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido .pasos {
+  list-style: none;
+  padding: 0;
+  margin: 0.75em 0 0;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .pasos > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75em 1fr;
+  column-gap: 0.65em;
+  align-items: start;
+  margin: 0;
+  padding: 0 0 0.78em;
+  break-inside: avoid;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .pasos > li:last-child {
+  padding-bottom: 0;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .pasos > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.82em;
+  top: 1.65em;
+  bottom: -0.05em;
+  width: 2px;
+  background: color-mix(in srgb, var(--cea-turquesa-dia, #0b7d90) 40%, var(--linea));
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .pasos__num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  margin-top: 0.05em;
+  border-radius: 999px;
+  background: var(--cea-azul-dia, #06538c);
+  color: #fff;
+  font: 700 0.82em/1 var(--f-titulo);
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .pasos__texto {
+  font-size: 0.94em;
+  line-height: 1.46;
+  color: var(--texto);
+  text-align: left;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .pasos > li:not(:last-child)::before {
+  background: color-mix(in srgb, var(--cea-turquesa-noche, #14b0bd) 46%, var(--linea));
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .pasos__num {
+  background: var(--cea-azul-noche, #5b78f0);
+  color: var(--cea-noche, #0d2227);
+}
+
+/* =========================================================
+   7. DATOS DE FICHA («Antes de empezar», .datos-ficha)
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido .datos-ficha {
+  list-style: none;
+  padding: 0;
+  margin: 0.6em 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.42em;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato {
+  --dato-color: var(--cea-azul-dia, #06538c);
+  --dato-icono: none;
+  margin: 0;
+  padding: 0.48em 0.75em;
+  border-radius: 0.8em;
+  border: 1px solid color-mix(in srgb, var(--dato-color) 28%, var(--linea));
+  background: color-mix(in srgb, var(--dato-color) 6%, var(--hoja));
+  display: grid;
+  grid-template-columns: 1.45em 1fr;
+  column-gap: 0.58em;
+  row-gap: 0.08em;
+  align-items: start;
+  break-inside: avoid;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato::before {
+  content: "";
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  width: 1.35em;
+  height: 1.35em;
+  margin-top: 0.1em;
+  background-color: var(--dato-color);
+  -webkit-mask: var(--dato-icono) center / contain no-repeat;
+  mask: var(--dato-icono) center / contain no-repeat;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato[data-dato="condiciones"] {
+  --dato-color: var(--cea-azul-dia, #06538c);
+  --dato-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11l3 3L22 4'/%3E%3Cpath d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato[data-dato="tiempo"] {
+  --dato-color: var(--cea-turquesa-dia, #0b7d90);
+  --dato-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.2 2'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato[data-dato="nivel"] {
+  --dato-color: var(--cea-violeta-dia, #7444e6);
+  --dato-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E");
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .dato__rotulo {
+  grid-column: 2;
+  font: 700 0.78em/1.2 var(--f-rotulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dato-color);
+  text-align: left;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .dato__valor {
+  grid-column: 2;
+  font-size: 0.9em;
+  line-height: 1.38;
+  color: var(--texto);
+  text-align: left;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato[data-dato="condiciones"] {
+  --dato-color: var(--cea-azul-noche, #5b78f0);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato[data-dato="tiempo"] {
+  --dato-color: var(--cea-turquesa-noche, #14b0bd);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato[data-dato="nivel"] {
+  --dato-color: var(--cea-violeta-noche, #a66cf0);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .datos-ficha .dato {
+  background: color-mix(in srgb, var(--dato-color) 11%, var(--hoja));
+  border-color: color-mix(in srgb, var(--dato-color) 38%, var(--linea));
+}
+
+/* =========================================================
+   8. TABLA DE VERIFICACIÓN Y CASILLAS (.tabla--verificacion)
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion {
+  border-radius: 0.9em;
+  border: 1px solid color-mix(in srgb, var(--cea-turquesa-dia, #0b7d90) 34%, var(--linea));
+  overflow: hidden;
+  background: var(--hoja);
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla {
+  margin: 0;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla th {
+  background: var(--cea-turquesa-dia, #0b7d90);
+  color: #fff;
+  padding: 0.45em 0.6em;
+  border-bottom: 0;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla th:nth-last-child(-n + 2),
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla td:nth-last-child(-n + 2) {
+  text-align: center;
+  width: 3.4em;
+  white-space: nowrap;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla td {
+  padding: 0.44em 0.6em;
+  vertical-align: middle;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla td:first-child {
+  font-weight: 600;
+  color: var(--cea-tinta, #183a43);
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla tbody tr:has(input.casilla:checked) td {
+  background: var(--cea-menta, #e8f2e9);
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido input.casilla {
+  width: 1.35em !important;
+  height: 1.35em !important;
+  accent-color: var(--cea-turquesa-dia, #0b7d90);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido input.casilla {
+  accent-color: var(--cea-turquesa-noche, #14b0bd);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion {
+  border-color: color-mix(in srgb, var(--cea-turquesa-noche, #14b0bd) 42%, var(--linea));
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla th {
+  background: color-mix(in srgb, var(--cea-turquesa-noche, #14b0bd) 26%, var(--cea-noche, #0d2227));
+  color: var(--cea-texto-noche, #e8efec);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla td:first-child {
+  color: var(--texto);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla--verificacion .tabla tbody tr:has(input.casilla:checked) td {
+  background: color-mix(in srgb, var(--cea-turquesa-noche, #14b0bd) 18%, var(--hoja));
+}
+
+/* =========================================================
+   9. FRASE CLAVE (.frase-clave) Y «EN LA PRÁCTICA» (p.en-practica)
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido .frase-clave {
+  margin: 0.95em 0;
+  padding: 0.68em 0.95em;
+  border-left: 0.3em solid var(--cea-naranja-dia, #d95f06);
+  border-radius: 0 0.9em 0.9em 0;
+  background: var(--cea-lavanda, #eeebf8);
+  color: var(--texto);
+  font: 600 0.96em/1.44 var(--f-titulo);
+  text-align: left;
+  break-inside: avoid;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .frase-clave {
+  border-left-color: var(--cea-naranja-noche, #ffad79);
+  background: var(--acento-suave, #241f3d);
+  color: var(--texto);
+}
+
+/* Apartado 7: bloque «En la práctica» con ícono y borde visible sin sumar altura */
+html body .pagina--fluida .pagina__cuerpo.contenido p.en-practica {
+  position: relative;
+  padding: 0.62em 0.9em 0.65em 2.35em;
+  border: 1px solid color-mix(in srgb, var(--cea-turquesa-dia, #0b7d90) 34%, var(--linea));
+  border-left: 0.3em solid var(--cea-turquesa-dia, #0b7d90);
+  border-radius: 0 0.85em 0.85em 0;
+  background: var(--cea-menta, #e8f2e9);
+  color: var(--texto);
+  break-inside: avoid;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido p.en-practica::before {
+  content: "";
+  position: absolute;
+  left: 0.72em;
+  top: 0.72em;
+  width: 1.15em;
+  height: 1.15em;
+  background-color: var(--cea-turquesa-dia, #0b7d90);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido p.en-practica strong:first-child {
+  color: var(--cea-turquesa-dia, #0b7d90);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido p.en-practica {
+  border-color: color-mix(in srgb, var(--cea-turquesa-noche, #14b0bd) 42%, var(--linea));
+  border-left-color: var(--cea-turquesa-noche, #14b0bd);
+  background: color-mix(in srgb, var(--cea-turquesa-noche, #14b0bd) 13%, var(--hoja));
+  color: var(--texto);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido p.en-practica::before {
+  background-color: var(--cea-turquesa-noche, #14b0bd);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido p.en-practica strong:first-child {
+  color: var(--cea-turquesa-noche, #14b0bd);
+}
+
+/* =========================================================
+   10. AUTODIAGNÓSTICO, CONTRASTE >= 4.5:1 Y TEMA OSCURO
+   ========================================================= */
+html body .pagina--fluida .pagina__cuerpo.contenido button.punto {
+  width: 2.2em;
+  height: 2.2em;
+}
+
+/* Contraste WCAG AA (>= 5.2:1) para botones y estados naranja con texto blanco */
+html body .pagina--fluida .pagina__cuerpo.contenido .rutas__ir {
+  background: #b34d00;
+  color: #fff !important;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .ruta-rapida__niveles li.es-sugerida {
+  background: #b34d00;
+  border-color: #b34d00;
+  color: #fff;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--rutas tr.es-sugerida td {
+  background: #b34d00 !important;
+  color: #fff !important;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla--rutas tr.es-sugerida td:first-child {
+  box-shadow: none;
+}
+
+/* Tema oscuro del autodiagnóstico y rutas */
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido button.punto {
+  border-color: color-mix(in srgb, var(--cea-acento-noche, #6dcbd6) 35%, var(--linea));
+  color: var(--texto);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido button.punto:hover {
+  border-color: var(--cea-violeta-noche, #a66cf0);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido button.punto:focus-visible {
+  outline-color: var(--cea-acento-noche, #6dcbd6);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido button.punto[aria-pressed="true"] {
+  background: var(--cea-violeta-noche, #a66cf0);
+  border-color: var(--cea-violeta-noche, #a66cf0);
+  color: var(--cea-noche, #0d2227);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .fila-total td {
+  background: color-mix(in srgb, var(--cea-violeta-noche, #a66cf0) 16%, transparent) !important;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ruta-rapida {
+  border-color: var(--linea);
+  background: color-mix(in srgb, var(--cea-noche, #0d2227) 35%, var(--hoja));
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ruta-rapida__niveles li {
+  border-color: var(--linea);
+  background: color-mix(in srgb, var(--hoja) 80%, transparent);
+  color: var(--texto);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ruta-rapida__niveles li.es-sugerida {
+  background: var(--cea-naranja-noche, #ffad79);
+  border-color: var(--cea-naranja-noche, #ffad79);
+  color: var(--cea-noche, #0d2227);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ruta-rapida__niveles li.es-sugerida .ruta-rapida__rango {
+  color: var(--cea-noche, #0d2227);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla--rutas tr.es-sugerida td {
+  background: var(--cea-naranja-noche, #ffad79) !important;
+  color: var(--cea-noche, #0d2227) !important;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla--rutas tr.es-sugerida td a,
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla--rutas tr.es-sugerida td strong {
+  color: var(--cea-noche, #0d2227) !important;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .rutas__resultado {
+  border-color: var(--cea-naranja-noche, #ffad79);
+  background: color-mix(in srgb, var(--cea-naranja-noche, #ffad79) 14%, var(--hoja));
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .rutas__ir {
+  background: var(--cea-naranja-noche, #ffad79);
+  color: var(--cea-noche, #0d2227) !important;
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .boton-reiniciar {
+  border-color: var(--linea);
+  color: var(--texto-2);
+}
+
+html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .boton-reiniciar:hover {
+  border-color: var(--cea-violeta-noche, #a66cf0);
+  color: var(--cea-violeta-noche, #a66cf0);
+}
+
+/* Visor de imágenes en tema oscuro */
+html body[data-tema="oscuro"] .visor-imagen {
+  background: rgba(13, 34, 39, 0.96);
+}
+
+html body[data-tema="oscuro"] .visor-imagen__marco img {
+  border: 1px solid var(--linea);
+}
+
+html body[data-tema="oscuro"] .visor-imagen__marco figcaption {
+  color: var(--cea-texto-noche, #e8efec);
+}
+
+html body[data-tema="oscuro"] .visor-imagen__cerrar {
+  border-color: var(--cea-acento-noche, #6dcbd6);
+  color: var(--cea-texto-noche, #e8efec);
+}
+
+/* =========================================================
+   11. IMPRESIÓN / PDF
+   ========================================================= */
+@media print {
+  .pagina--fluida .pagina__cabecera,
+  .pagina__cuerpo.contenido .recuadro,
+  .pagina__cuerpo.contenido .tarjeta,
+  .pagina__cuerpo.contenido .ciclo__paso,
+  .pagina__cuerpo.contenido .pasos__num,
+  .pagina__cuerpo.contenido .datos-ficha .dato,
+  .pagina__cuerpo.contenido .tabla--verificacion,
+  .pagina__cuerpo.contenido .frase-clave,
+  .pagina__cuerpo.contenido p.en-practica,
+  .pagina--fluida .etiqueta-escenario {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

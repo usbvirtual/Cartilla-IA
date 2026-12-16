@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clasifique las cuentas | Contabilidad General</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #183a43;
+      --canvas: #fafbf7;
+      --blue: #0860a0;
+      --cyan: #1399b0;
+      --orange: #f37012;
+      --line: #cad6d0;
+      --white: #fff;
+      font-family: system-ui, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--canvas);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-size: 1rem; line-height: 1.5; }
+    h1, h2, p { margin: 0; }
+    [hidden] { display: none !important; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    h2:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; border-radius: 3px; }
+    .shell { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+    .banner { border-top: .5rem solid var(--blue); border-bottom: 1px solid var(--line); background: #f0f5f1; }
+    .banner .shell { padding-block: 2.75rem 3rem; }
+    .course { display: flex; align-items: center; gap: .7rem; font-weight: 650; }
+    .course::before { content: ""; width: .85rem; height: .85rem; flex: none; background: var(--orange); border-radius: .2rem; }
+    h1 { margin-block: .5rem .85rem; font-size: clamp(2.65rem, 6vw, 4.75rem); line-height: 1.03; letter-spacing: -.055em; }
+    .intro { font-size: clamp(1rem, 2.4vw, 1.25rem); }
+    .layout { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); align-items: start; gap: 1.5rem; padding-block: 2rem 3rem; }
+    .card { border: 1px solid var(--line); border-radius: 1.35rem; background: var(--white); }
+    .activity { padding: clamp(1.25rem, 4vw, 2rem); }
+    .progress-label { font-weight: 700; color: var(--blue); }
+    progress { display: block; width: 100%; height: .55rem; margin: .65rem 0 1.65rem; border: 0; border-radius: 1rem; background: #e6eeea; accent-color: var(--blue); }
+    progress::-webkit-progress-bar { background: #e6eeea; border-radius: 1rem; }
+    progress::-webkit-progress-value { background: var(--blue); border-radius: 1rem; }
+    progress::-moz-progress-bar { background: var(--blue); border-radius: 1rem; }
+    .question { font-size: clamp(1.35rem, 3.15vw, 2.05rem); line-height: 1.23; letter-spacing: -.023em; }
+    .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+    .option {
+      min-height: 3.85rem;
+      padding: .65rem .5rem;
+      border: 1px solid #819a9d;
+      border-radius: .75rem;
+      background: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .option:hover:not([aria-disabled="true"]) { border-color: var(--blue); background: #eef6fa; }
+    .option[aria-disabled="true"] { cursor: default; }
+    .option[data-state="correct"] { border: 2px solid var(--blue); color: var(--blue); background: #eef6fa; }
+    .option[data-state="incorrect"] { border: 2px solid #a14100; color: #7f3300; background: #fff4ea; }
+    .feedback[data-kind] { margin-top: 1.3rem; padding: .85rem 1rem; border-radius: .65rem; border-inline-start: .3rem solid var(--cyan); background: #eaf6f7; }
+    .feedback[data-kind="incorrect"] { border-inline-start-color: var(--orange); background: #fff4ea; }
+    .feedback p + p { margin-top: .22rem; }
+    .action-row { display: flex; justify-content: flex-end; margin-top: 1.3rem; }
+    .primary {
+      min-height: 3.25rem;
+      padding: .65rem 1.25rem;
+      border: 1px solid var(--blue);
+      border-radius: .7rem;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+    }
+    .primary:hover { background: #074d80; }
+    .reference { padding: 1.4rem; border-top: .35rem solid var(--cyan); }
+    .reference h2 { font-size: 1.2rem; }
+    .equation { margin-top: .9rem; padding: .7rem .5rem; border-radius: .65rem; background: #eef5f7; text-align: center; font-weight: 750; }
+    dl { margin: 1rem 0 0; }
+    dl > div { padding-block: .6rem; }
+    dl > div + div { border-top: 1px solid var(--line); }
+    dl > div:last-child { padding-bottom: 0; }
+    dt { font-weight: 750; }
+    dd { margin: .15rem 0 0; }
+    .result h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); }
+    .score { margin-block: .55rem; color: var(--blue); font-weight: 750; font-size: 1.5rem; }
+    .result .primary { margin-top: 1.3rem; }
+    @media (max-width: 52rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .banner .shell { padding-block: 2rem; }
+    }
+    @media (max-width: 30rem) {
+      .shell { width: calc(100% - 1.5rem); }
+      .layout { gap: 1rem; padding-block: 1rem 2rem; }
+      .options { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+      .option { min-height: 3rem; }
+      .action-row .primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner">
+    <div class="shell">
+      <p class="course">Contabilidad General · Segundo semestre</p>
+      <h1>Clasifique las cuentas</h1>
+      <p class="intro">Lea cada situación y elija si la cuenta corresponde a activo, pasivo o patrimonio.</p>
+    </div>
+  </header>
+  <main class="shell layout">
+    <section class="card activity" aria-label="Actividad de clasificación">
+      <div id="quiz">
+        <p class="progress-label" id="position"></p>
+        <progress id="progress" max="6" value="1" aria-labelledby="position"></progress>
+        <h2 class="question" id="question" tabindex="-1"></h2>
+        <div class="options" role="group" aria-labelledby="question">
+          <button class="option" type="button" data-answer="Activo">Activo</button>
+          <button class="option" type="button" data-answer="Pasivo">Pasivo</button>
+          <button class="option" type="button" data-answer="Patrimonio">Patrimonio</button>
+        </div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="action-row" id="actions" hidden>
+          <button class="primary" id="next" type="button">Siguiente situación</button>
+        </div>
+      </div>
+      <section class="result" id="result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">Puntaje final</h2>
+        <p class="score" id="score"></p>
+        <p id="result-note"></p>
+        <button class="primary" id="restart" type="button">Reintentar</button>
+      </section>
+      <noscript><p>Active JavaScript en el navegador para responder la actividad.</p></noscript>
+    </section>
+    <aside class="card reference" aria-labelledby="equation-title">
+      <h2 id="equation-title">Ecuación contable</h2>
+      <p class="equation">Activo = Pasivo + Patrimonio</p>
+      <dl>
+        <div>
+          <dt>Activo</dt>
+          <dd>Recursos y derechos que controla la empresa.</dd>
+        </div>
+        <div>
+          <dt>Pasivo</dt>
+          <dd>Obligaciones que la empresa debe satisfacer.</dd>
+        </div>
+        <div>
+          <dt>Patrimonio</dt>
+          <dd>Lo que queda de los activos al restar los pasivos.</dd>
+        </div>
+      </dl>
+    </aside>
+  </main>
+  <script>
+    const situations = [
+      {
+        question: "La empresa tiene dinero disponible en su cuenta bancaria. ¿Cómo clasifica ese saldo?",
+        answer: "Activo",
+        explanation: "El dinero en bancos es un recurso que la empresa controla y puede usar para pagar sus obligaciones."
+      },
+      {
+        question: "La empresa recibió un préstamo bancario y aún debe parte del capital. ¿Cómo clasifica el saldo pendiente?",
+        answer: "Pasivo",
+        explanation: "El saldo pendiente del préstamo es una obligación de devolverle dinero al banco."
+      },
+      {
+        question: "Los socios entregan dinero como aporte definitivo de capital. ¿Cómo clasifica la cuenta de capital aportado?",
+        answer: "Patrimonio",
+        explanation: "La cuenta de capital registra el aporte de los socios como propietarios. El efectivo recibido se registra por separado en el activo."
+      },
+      {
+        question: "Una empresa ya entregó la mercancía que vendió a crédito. ¿Cómo clasifica la cuenta por cobrar al cliente?",
+        answer: "Activo",
+        explanation: "La cuenta por cobrar es un derecho de la empresa a recibir el pago del cliente."
+      },
+      {
+        question: "La empresa recibió mercancía de un proveedor y pagará la factura el próximo mes. ¿Cómo clasifica la cuenta por pagar?",
+        answer: "Pasivo",
+        explanation: "La cuenta por pagar representa la obligación de la empresa de pagarle al proveedor por la mercancía recibida."
+      },
+      {
+        question: "La empresa obtuvo utilidades en periodos anteriores y decidió conservarlas. ¿Cómo clasifica la cuenta de utilidades retenidas?",
+        answer: "Patrimonio",
+        explanation: "Las utilidades retenidas son ganancias acumuladas que permanecen en la empresa y forman parte del patrimonio."
+      }
+    ];
+
+    const quiz = document.getElementById("quiz");
+    const position = document.getElementById("position");
+    const progress = document.getElementById("progress");
+    const question = document.getElementById("question");
+    const choices = [...document.querySelectorAll("[data-answer]")];
+    const feedback = document.getElementById("feedback");
+    const actions = document.getElementById("actions");
+    const next = document.getElementById("next");
+    const result = document.getElementById("result");
+    const resultTitle = document.getElementById("result-title");
+    const score = document.getElementById("score");
+    const resultNote = document.getElementById("result-note");
+    const restart = document.getElementById("restart");
+
+    let current = 0;
+    let correctCount = 0;
+    let answered = false;
+
+    function showSituation(moveFocus) {
+      answered = false;
+      position.textContent = `Situación ${current + 1} de ${situations.length}`;
+      progress.value = current + 1;
+      question.textContent = situations[current].question;
+      feedback.replaceChildren();
+      delete feedback.dataset.kind;
+      actions.hidden = true;
+      choices.forEach((button) => {
+        button.removeAttribute("aria-disabled");
+        button.removeAttribute("tabindex");
+        delete button.dataset.state;
+      });
+      quiz.hidden = false;
+      result.hidden = true;
+      if (moveFocus) question.focus();
+    }
+
+    function answer(selected) {
+      if (answered) return;
+      answered = true;
+      const situation = situations[current];
+      const isCorrect = selected.dataset.answer === situation.answer;
+      if (isCorrect) correctCount += 1;
+
+      choices.forEach((button) => {
+        button.setAttribute("aria-disabled", "true");
+        button.tabIndex = button === selected ? 0 : -1;
+        if (button.dataset.answer === situation.answer) button.dataset.state = "correct";
+        else if (button === selected) button.dataset.state = "incorrect";
+      });
+
+      const message = document.createElement("p");
+      const title = document.createElement("strong");
+      title.textContent = isCorrect
+        ? `Respuesta correcta · ${situation.answer}`
+        : `Eligió ${selected.dataset.answer.toLowerCase()}. La respuesta es ${situation.answer.toLowerCase()}.`;
+      message.append(title);
+      const detail = document.createElement("p");
+      detail.textContent = situation.explanation;
+      feedback.dataset.kind = isCorrect ? "correct" : "incorrect";
+      feedback.replaceChildren(message, detail);
+      next.textContent = current + 1 === situations.length ? "Ver puntaje" : "Siguiente situación";
+      actions.hidden = false;
+    }
+
+    function advance() {
+      if (!answered) return;
+      if (current + 1 < situations.length) {
+        current += 1;
+        showSituation(true);
+        return;
+      }
+      score.textContent = `${correctCount} de ${situations.length} respuestas correctas`;
+      resultNote.textContent = correctCount === situations.length
+        ? "Clasificó correctamente todas las cuentas."
+        : "Puede reintentar y revisar la explicación de cada cuenta.";
+      resultTitle.setAttribute("aria-describedby", "score");
+      quiz.hidden = true;
+      result.hidden = false;
+      resultTitle.focus();
+    }
+
+    choices.forEach((button) => button.addEventListener("click", () => answer(button)));
+    next.addEventListener("click", advance);
+    restart.addEventListener("click", () => {
+      current = 0;
+      correctCount = 0;
+      showSituation(true);
+    });
+    showSituation(false);
+  </script>
+</body>
+</html>

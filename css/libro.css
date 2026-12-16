@@ -1,0 +1,335 @@
+/* =========================================================
+   Cartilla IA para docentes — chrome del libro
+   Responsable: Claude. Marca: CEA (MARCA.md).
+   ========================================================= */
+
+:root {
+  /* Marca CEA */
+  --cea-tinta: #183a43;
+  --cea-papel: #fafbf7;
+  --cea-noche: #0d2227;
+  --cea-secundario: #52656a;
+  --cea-linea: #cad6d0;
+  --cea-lavanda: #eeebf8;
+  --cea-menta: #e8f2e9;
+  --cea-naranja: #f37012;     --cea-naranja-dia: #d95f06;
+  --cea-azul: #0860a0;        --cea-azul-dia: #06538c;
+  --cea-turquesa: #1399b0;    --cea-turquesa-dia: #0b7d90;
+  --cea-violeta: #8a5cf6;     --cea-violeta-dia: #7444e6;
+  --cea-violeta-noche: #a66cf0;
+  --cea-azul-noche: #5b78f0;
+  --cea-turquesa-noche: #14b0bd;
+  --cea-naranja-noche: #ffad79;
+  --cea-acento-noche: #6dcbd6;
+  --cea-texto-noche: #e8efec;
+  --cea-radio-tarjeta: 14px;
+  --cea-radio-foto: 12px;
+  --cea-curva: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Semánticos (tema claro) */
+  --fondo: #f1f3ee;
+  --hoja: var(--cea-papel);
+  --texto: var(--cea-tinta);
+  --texto-2: var(--cea-secundario);
+  --linea: var(--cea-linea);
+  --acento: var(--cea-violeta-dia);
+  --acento-suave: var(--cea-lavanda);
+  --foco: var(--cea-violeta-dia);
+
+  /* Tipografía */
+  --f-titulo: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-texto: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-rotulo: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+
+  --barra-alto: 60px;
+  --indice-ancho: 300px;
+  --hoja-ancho: 780px;
+}
+
+body[data-tema="oscuro"] {
+  --fondo: var(--cea-noche);
+  --hoja: #122c33;
+  --texto: var(--cea-texto-noche);
+  --texto-2: #a9bcb8;
+  --linea: #2c4a51;
+  --acento: var(--cea-violeta-noche);
+  --acento-suave: #241f3d;
+  --foco: var(--cea-acento-noche);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--f-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .4s var(--cea-curva), color .4s var(--cea-curva);
+}
+
+img, svg { max-width: 100%; }
+
+a { color: var(--acento); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.solo-lectores {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.saltar {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--cea-tinta); color: var(--cea-papel);
+  padding: .6rem 1rem; border-radius: 999px; text-decoration: none;
+}
+.saltar:focus { top: .75rem; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: .55rem 1.2rem;
+  border: 1.5px solid var(--linea); border-radius: 999px;
+  background: transparent; color: var(--texto);
+  font: 600 .95rem/1 var(--f-texto);
+  cursor: pointer; text-decoration: none;
+  transition: background-color .25s var(--cea-curva), border-color .25s var(--cea-curva), color .25s var(--cea-curva);
+}
+.boton:hover { border-color: var(--acento); color: var(--acento); }
+.boton--primario { background: var(--acento); border-color: var(--acento); color: #fff; }
+.boton--primario:hover { background: var(--texto); border-color: var(--texto); color: var(--hoja); }
+.boton--icono { width: 44px; padding: 0; }
+.boton svg { width: 20px; height: 20px; flex: none; }
+.boton[disabled] { opacity: .4; cursor: not-allowed; }
+
+/* =========================================================
+   LIBRO (lector)
+   ========================================================= */
+.libro[hidden], .js body:not(.iniciado) .libro { display: none; }
+
+.barra {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--barra-alto);
+  display: flex; align-items: center; gap: .75rem;
+  padding: 0 clamp(.75rem, 2vw, 1.5rem);
+  background: color-mix(in srgb, var(--fondo) 88%, transparent);
+  /* Sin backdrop-filter: encenderlo y apagarlo en cada volteo rehacía la composición */
+  border-bottom: 1px solid var(--linea);
+}
+.barra__marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: inherit; min-width: 0; }
+.barra__marca img { width: 28px; height: 28px; flex: none; }
+.barra__titulo {
+  font: 700 .98rem/1.2 var(--f-titulo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.barra__ubicacion {
+  margin-left: auto; font: .78rem/1 var(--f-rotulo); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--texto-2); white-space: nowrap;
+}
+.barra__acciones { display: flex; gap: .4rem; }
+.barra .boton--icono { border-color: transparent; }
+.barra .boton--icono:hover { border-color: var(--linea); }
+
+.progreso {
+  position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%;
+  background: transparent;
+}
+.progreso__barra {
+  height: 100%; width: 0; background: var(--acento);
+  transition: width .6s var(--cea-curva);
+}
+
+/* ---------- Índice: cajón lateral en todos los tamaños (el libro ocupa la mesa) ---------- */
+.indice {
+  position: fixed; z-index: 40; top: var(--barra-alto); left: 0; bottom: 0;
+  width: min(88vw, var(--indice-ancho));
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 1.5rem 1rem 2rem 1.25rem;
+  border-right: 1px solid var(--linea);
+  background: var(--fondo);
+  transform: translateX(-102%); visibility: hidden;
+  transition: transform .45s var(--cea-curva), visibility 0s linear .45s;
+}
+body.indice-abierto .indice { transform: none; visibility: visible; transition: transform .45s var(--cea-curva); }
+.velo { display: none; }
+body.indice-abierto .velo {
+  display: block; position: fixed; inset: var(--barra-alto) 0 0 0; z-index: 35;
+  background: rgba(13, 34, 39, .45);
+}
+.indice__grupo { margin: 0 0 1.5rem; }
+.indice__grupo-titulo {
+  font: 600 .72rem/1.2 var(--f-rotulo); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--texto-2); margin: 0 0 .5rem .6rem;
+}
+.indice ol { list-style: none; margin: 0; padding: 0; }
+.indice a {
+  display: grid; grid-template-columns: 2.1rem 1fr auto; align-items: baseline; gap: .25rem;
+  padding: .45rem .6rem; border-radius: 10px;
+  color: var(--texto); text-decoration: none; font-size: .95rem; line-height: 1.3;
+  transition: background-color .25s var(--cea-curva);
+}
+.indice a:hover { background: var(--acento-suave); }
+.indice a[aria-current="page"] { background: var(--acento-suave); color: var(--acento); font-weight: 600; }
+.indice__num { font: 600 .75rem/1.3 var(--f-rotulo); color: var(--texto-2); }
+.indice a[aria-current="page"] .indice__num { color: var(--acento); }
+.indice__visto {
+  width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--linea); align-self: center;
+}
+.indice a.visto .indice__visto { background: var(--acento); border-color: var(--acento); }
+.indice__ruta {
+  margin: 0 0 1.5rem; padding: .85rem 1rem; border-radius: var(--cea-radio-tarjeta);
+  background: var(--acento-suave); font-size: .9rem; line-height: 1.4;
+}
+.indice__ruta[hidden] { display: none; }
+.indice__ruta strong { display: block; color: var(--acento); font-family: var(--f-titulo); }
+
+/* ---------- Escenario, hojas y volteo ----------
+   La geometría y la animación del paso de hoja viven en css/volteo.css (Codex)
+   y el aspecto físico del libro (tapa, papel, lomo, cantos) en css/libro-fisico.css (Antigravity). */
+.escenario { position: relative; min-width: 0; }
+.pagina:focus { outline: none; }
+.pagina [id] { scroll-margin-top: calc(var(--barra-alto) + 1.5rem); }
+
+.pagina__cabecera { margin: 0 0 2.25rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--linea); }
+.pagina__rotulo {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font: 600 .75rem/1.2 var(--f-rotulo); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--acento); margin: 0 0 .9rem;
+}
+.pagina__rotulo::before {
+  content: ""; width: 14px; height: 14px; border-radius: 3px; background: var(--acento);
+}
+.pagina__titulo {
+  font: 700 clamp(1.9rem, 4.4vw, 2.85rem)/1.08 var(--f-titulo);
+  letter-spacing: -.02em; margin: 0 0 .9rem; text-wrap: balance;
+}
+.pagina__pregunta {
+  font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.4; color: var(--texto-2);
+  margin: 0; max-width: 44ch;
+}
+.pagina__pregunta::before { content: "↳ "; color: var(--acento); }
+
+.pagina__cuerpo > * + * { margin-top: 1.25rem; }
+.pagina__cuerpo h2 {
+  font: 700 1.4rem/1.25 var(--f-titulo); letter-spacing: -.01em; margin-top: 2.5rem;
+}
+.pagina__cuerpo h3 { font: 700 1.12rem/1.3 var(--f-titulo); margin-top: 1.75rem; }
+.pagina__cuerpo p, .pagina__cuerpo li { max-width: 68ch; }
+.pagina__cuerpo ul, .pagina__cuerpo ol { padding-left: 1.3rem; }
+.pagina__cuerpo li + li { margin-top: .35rem; }
+.pagina__cuerpo li::marker { color: var(--acento); }
+
+/* Pie de página del libro */
+.pagina__pie {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--linea);
+  font: .75rem/1.2 var(--f-rotulo); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-2);
+}
+
+/* Navegación anterior/siguiente */
+.paso {
+  max-width: var(--hoja-ancho); margin: 1.25rem auto 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .75rem;
+}
+.paso__enlace {
+  display: grid; gap: .2rem; padding: .9rem 1.1rem; min-height: 64px;
+  border: 1px solid var(--linea); border-radius: var(--cea-radio-tarjeta);
+  color: var(--texto); text-decoration: none; background: var(--hoja);
+  transition: border-color .25s var(--cea-curva), transform .25s var(--cea-curva);
+}
+.paso__enlace:hover { border-color: var(--acento); }
+.paso__enlace[aria-disabled="true"] { visibility: hidden; }
+.paso__enlace--sig { text-align: right; }
+.paso__dir { font: .72rem/1.2 var(--f-rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--texto-2); }
+.paso__titulo { font: 700 1rem/1.3 var(--f-titulo); }
+
+/* Banco de cápsulas: portadilla */
+.rejilla-capsulas {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .75rem;
+  list-style: none; padding: 0 !important;
+}
+.rejilla-capsulas li { margin: 0 !important; max-width: none !important; }
+.rejilla-capsulas a {
+  display: grid; grid-template-rows: auto auto 1fr; gap: .35rem; height: 100%;
+  padding: 1rem; border: 1px solid var(--linea); border-radius: var(--cea-radio-tarjeta);
+  color: var(--texto); text-decoration: none;
+  transition: border-color .25s var(--cea-curva);
+}
+.rejilla-capsulas a:hover { border-color: var(--acento); }
+.rejilla-capsulas .n { font: 700 1.6rem/1 var(--f-titulo); color: var(--acento); }
+.rejilla-capsulas .nombre { font: 700 1rem/1.25 var(--f-titulo); }
+.rejilla-capsulas .proposito { font-size: .88rem; color: var(--texto-2); line-height: 1.35; }
+
+/* Texto aún no definitivo (respaldo si componentes.css no lo define) */
+.pendiente { text-decoration: underline dotted var(--cea-naranja-dia); text-underline-offset: .25em; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 720px) {
+  .barra__ubicacion { display: none; }
+}
+
+@media (max-width: 720px) {
+  .paso { grid-template-columns: 1fr 1fr; }
+  .paso__titulo { font-size: .9rem; }
+}
+
+/* Movimiento reducido: solo el chrome de este archivo. El volteo define su propio respaldo en volteo.css */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .indice, .boton, .progreso__barra, .paso__enlace, .indice a, body { transition: none !important; }
+}
+
+/* Páginas de la ruta sugerida por el autodiagnóstico */
+.indice a.en-ruta .indice__num { color: var(--acento); }
+.indice a.en-ruta .indice__texto::after {
+  content: "ruta"; margin-left: .4rem; padding: .05rem .4rem; border-radius: 999px;
+  font: 600 .62rem/1.4 var(--f-rotulo); letter-spacing: .08em; text-transform: uppercase;
+  background: var(--acento); color: #fff; vertical-align: .1em;
+}
+body[data-tema="oscuro"] .indice a.en-ruta .indice__texto::after { color: var(--cea-noche); }
+/* El título recibe foco por programa al pasar de hoja (tabindex=-1): sin anillo visible */
+.pagina__titulo[tabindex="-1"]:focus, .tapa__titulo[tabindex="-1"]:focus { outline: none; }
+
+/* Sin scroll: el libro vive dentro de la pantalla. El documento nunca se desplaza
+   (con JS); la geometría de volteo.css ajusta el libro al alto y ancho disponibles. */
+html.js, html.js body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.js .pagina, html.js .pagina__cuerpo { overflow: hidden !important; }
+
+/* Botón «Volver al índice» al pie de cada hoja (lo inserta js/libro.js). Escala con la hoja (cqw). */
+.pagina__volver {
+  display: inline-flex; align-items: center; gap: .9cqw;
+  padding: .7cqw 2.2cqw; min-height: 32px;
+  border: 1.5px solid var(--linea); border-radius: 999px;
+  color: var(--texto); text-decoration: none; background: transparent;
+  font: 600 clamp(.62rem, 1.9cqw, .8rem)/1 var(--f-rotulo); letter-spacing: .12em; text-transform: uppercase;
+  transition: border-color .25s var(--cea-curva), color .25s var(--cea-curva), background-color .25s var(--cea-curva);
+  position: relative; z-index: 7; /* por encima de las zonas de volteo */
+}
+.pagina__volver svg { width: clamp(12px, 2.6cqw, 16px); height: auto; }
+.pagina__volver:hover { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.pagina__volver-texto { font-weight: 600 !important; color: inherit !important; }
+body.zoom-activo .pagina__volver { pointer-events: none; }
+@media print { .pagina__volver { display: none !important; } }
+
+/* Botón «Descargar PDF» de la barra */
+.boton--descarga { min-height: 38px; padding: .4rem .95rem; gap: .45rem; font-size: .85rem; }
+.boton--descarga svg { width: 18px; height: 18px; }
+@media (max-width: 640px) {
+  .boton--descarga { width: 44px; padding: 0; }
+  .boton--descarga .boton__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Barra translúcida sobre el escritorio: deja ver la madera en lugar de una franja blanca */
+.mesa .barra {
+  background: color-mix(in srgb, var(--fondo) 90%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--linea) 55%, transparent);
+}

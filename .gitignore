@@ -1,0 +1,31 @@
+# Documentos de terceros y material de trabajo (no se publican)
+Fuentes/
+Subir/
+.agents/
+borrador/fuentes-txt/
+borrador/v1/
+borrador/revision-*.md
+borrador/encargo-pendientes.md
+borrador/propuesta-v2.txt
+docs/respaldo/
+docs/revision-visual/
+docs/*.bak
+docs/guia-texto.txt
+
+# Versiones anteriores
+*v2.docx
+*v2.pdf
+Cartilla IAG para docentes*
+
+# Videos (la cartilla no lleva videos)
+*.mp4
+
+# Temporales
+_prueba*.html
+~$*
+*.tmp
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

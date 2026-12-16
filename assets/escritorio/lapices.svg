@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 105">
+  <defs>
+    <filter id="sombra" x="-15%" y="-36%" width="135%" height="180%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#0d2227" flood-opacity=".28"/>
+    </filter>
+    <linearGradient id="madera" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e7ccaa"/>
+      <stop offset=".5" stop-color="#d6aa7f"/>
+      <stop offset="1" stop-color="#aa7753"/>
+    </linearGradient>
+    <linearGradient id="azul" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#2b7ca6"/>
+      <stop offset=".42" stop-color="#0860a0"/>
+      <stop offset="1" stop-color="#17425b"/>
+    </linearGradient>
+    <linearGradient id="tinta" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#52656a"/>
+      <stop offset=".42" stop-color="#294851"/>
+      <stop offset="1" stop-color="#0d2227"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fafbf7"/>
+      <stop offset=".49" stop-color="#b3bcbc"/>
+      <stop offset=".72" stop-color="#e8efec"/>
+      <stop offset="1" stop-color="#7b898a"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#sombra)">
+    <g transform="translate(28 26) rotate(8)">
+      <path d="M0 0 24-7h148q3 0 3 3v8q0 3-3 3H24Z" fill="url(#azul)"/>
+      <path d="M0 0 26-7l-3 3 3 4-3 4 3 3Z" fill="url(#madera)"/>
+      <path d="M0 0 8-2l1 4Z" fill="#293437"/>
+      <path d="M27-4h134M27 4h134" fill="none" stroke="#c5e3ef" stroke-opacity=".26" stroke-width=".8"/>
+      <path d="M147-7h5V7h-5z" fill="#f37012"/>
+      <path d="M154-7h5V7h-5z" fill="#1399b0"/>
+      <path d="M161-7h5V7h-5z" fill="#8a5cf6"/>
+      <path d="M170-6v12" stroke="#c9d9d8" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(46 78) rotate(-7)">
+      <path d="m0 0 17-3 12-3h140a5 5 0 0 1 0 12H29L17 3Z" fill="url(#tinta)"/>
+      <path d="M0 0 10-1.8v3.6Z" fill="#303636"/>
+      <path d="m10-1.8 7-1.2 12-3V6L17 3l-7-1.2Z" fill="url(#metal)"/>
+      <path d="M29-6h34V6H29Z" fill="#1d353c"/>
+      <path d="M32-3h27M32 0h27M32 3h27" fill="none" stroke="#758589" stroke-opacity=".52" stroke-width=".7" stroke-dasharray="1.3 2.1"/>
+      <path d="M66-3h92M66 4h93" fill="none" stroke="#afc2bd" stroke-opacity=".38" stroke-width=".9"/>
+      <path d="M165-6h5a6 6 0 0 1 0 12h-5Z" fill="url(#metal)"/>
+      <path d="M151-5h14v2h-21q-1 0-1-1t2-1Z" fill="#d4ddd9"/>
+    </g>
+  </g>
+</svg>

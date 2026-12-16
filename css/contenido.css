@@ -1,0 +1,437 @@
+/* Contenido de la cartilla (Claude). Todo en cqw/em: la hoja escala como un papel y la
+   paginación de js/paginador.js vale para cualquier pantalla. */
+
+.pagina--fluida .pagina__rotulo {
+  font-size: 1.85cqw;
+}
+.pagina--fluida .pagina__titulo {
+  font-size: 5.6cqw;
+  margin-bottom: 1.4cqw;
+}
+.pagina--fluida .pagina__pregunta {
+  font-size: 2.9cqw;
+}
+.pagina--fluida .pagina__cabecera {
+  margin-bottom: 2.6cqw;
+}
+.pagina--midiendo {
+  display: flex !important;
+  width: 100% !important;
+}
+
+.pagina__cuerpo.contenido {
+  display: block;
+  font-size: calc(3cqw * var(--escala, 1));
+  line-height: 1.62;
+  hyphens: auto;
+}
+.contenido > * + * { margin-top: 0.95em; }
+.contenido > :first-child { margin-top: 0; }
+.contenido p,
+.contenido li { max-width: none; }
+.contenido p { text-align: left; text-wrap: pretty; }
+
+.contenido h2 {
+  font: 700 1.32em/1.22 var(--f-titulo);
+  color: var(--cea-azul-dia, #06538c);
+  margin-top: 1.15em;
+  letter-spacing: -0.01em;
+}
+body[data-tema="oscuro"] .contenido h2 { color: var(--cea-azul-noche, #5b78f0); }
+.contenido h3 {
+  font: 700 1.08em/1.3 var(--f-titulo);
+  margin-top: 1em;
+}
+.contenido h2 + *, .contenido h3 + * { margin-top: 0.45em; }
+
+.contenido ul, .contenido ol { padding-left: 1.25em; }
+.contenido li + li { margin-top: 0.25em; }
+.contenido .continua { margin-top: 0; }
+
+.contenido .objetivo {
+  padding: 0.6em 0.9em;
+  border-left: 0.3em solid var(--cea-violeta-dia, #7444e6);
+  background: color-mix(in srgb, var(--cea-violeta-dia, #7444e6) 7%, var(--hoja));
+  border-radius: 0 0.6em 0.6em 0;
+  text-align: left;
+}
+.contenido .subtitulo-ficha {
+  color: var(--texto-2);
+  font-style: italic;
+  text-align: left;
+}
+
+/* Tablas */
+.contenido .tabla-contenedor { overflow: visible; margin-top: 0.8em; }
+.contenido .tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+  line-height: 1.38;
+}
+.contenido .tabla th {
+  background: var(--cea-tinta, #183a43);
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.4em 0.55em;
+}
+.contenido .tabla td {
+  padding: 0.38em 0.55em;
+  border-bottom: 1px solid var(--linea);
+  vertical-align: top;
+  text-align: left;
+}
+.contenido .tabla tr:nth-child(even) td { background: color-mix(in srgb, var(--linea) 18%, transparent); }
+.contenido .tabla a { color: inherit; font-weight: 600; }
+.contenido input.casilla {
+  width: 1.15em; height: 1.15em;
+  accent-color: var(--cea-turquesa-dia, #0b7d90);
+  cursor: pointer;
+}
+
+/* Recuadros: proporcionales a la hoja */
+.contenido .recuadro {
+  margin: 0.9em 0 0;
+  padding: 0.65em 0.9em 0.7em;
+  border-radius: 0.7em;
+  border-width: 1px;
+  border-left-width: 0.3em;
+  font-size: 0.94em;
+}
+.contenido .recuadro::before,
+.contenido .recuadro::after { display: none !important; }
+.contenido .recuadro__titulo {
+  font-size: 1em;
+  margin: 0 0 0.3em !important;
+}
+.contenido .recuadro__titulo::before { display: none !important; }
+.contenido .recuadro p { margin: 0; text-align: left; }
+.contenido .recuadro--etico { --rec-color: var(--cea-violeta-dia, #7444e6); }
+.contenido .recuadro--probar { --rec-color: var(--cea-turquesa-dia, #0b7d90); }
+.contenido .recuadro--clase { --rec-color: var(--cea-naranja-dia, #d95f06); }
+.contenido .recuadro--guia { --rec-color: var(--cea-azul-dia, #06538c); }
+.contenido .recuadro--declaracion { --rec-color: var(--cea-azul-dia, #06538c); }
+.contenido .recuadro--pendiente {
+  --rec-color: var(--cea-naranja-dia, #d95f06);
+  border-style: dashed;
+}
+.contenido .recuadro {
+  background: color-mix(in srgb, var(--rec-color) 7%, var(--hoja));
+  border-color: color-mix(in srgb, var(--rec-color) 30%, var(--linea));
+  border-left-color: var(--rec-color);
+}
+
+/* Instrucciones para copiar */
+.contenido .rotulo-prompt,
+.contenido .rotulo-resultado {
+  font: 700 0.78em/1.2 var(--f-rotulo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cea-turquesa-dia, #0b7d90);
+  margin-top: 0.9em;
+  text-align: left;
+}
+.contenido .rotulo-prompt + *, .contenido .rotulo-resultado + * { margin-top: 0.3em; }
+.contenido .bloque-prompt {
+  position: relative;
+  padding-bottom: 2.3em;
+}
+.contenido .ficha__prompt {
+  margin: 0;
+  white-space: pre-wrap;
+  font: 400 0.9em/1.45 var(--f-texto, inherit);
+  padding: 0.6em 0.85em;
+  border-radius: 0.6em;
+  border: 1px solid var(--linea);
+  background: color-mix(in srgb, var(--linea) 22%, var(--hoja));
+  color: var(--texto);
+}
+.contenido .bloque-prompt .interactivo__copia-prompt {
+  position: absolute;
+  left: 0; bottom: 0;
+  margin: 0 !important;
+  font-size: 0.78em;
+}
+.contenido .bloque-prompt .interactivo__copia-prompt button {
+  font-size: 1em;
+  padding: 0.25em 0.9em;
+  min-height: 0;
+}
+
+/* Figuras, video y enlace a la actividad */
+.contenido .figura {
+  margin: 0.6em 0 0;
+  text-align: center;
+}
+.contenido .figura img,
+.contenido .figura video {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 62cqw;
+  width: auto;
+  height: auto;
+  border-radius: 0.5em;
+  border: 1px solid var(--linea);
+  background: #fff;
+}
+.contenido .figura video { width: 100%; }
+.contenido .poster-impresion { display: none !important; }
+.contenido .figura figcaption {
+  margin-top: 0.35em;
+  font-size: 0.78em;
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--texto-2);
+}
+.contenido .boton--recurso {
+  display: inline-block;
+  margin-top: 0.45em;
+  font-size: 0.82em;
+  padding: 0.35em 1.1em;
+  border-radius: 999px;
+  background: var(--cea-turquesa-dia, #0b7d90);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Referencias */
+.contenido .referencia {
+  text-align: left;
+  padding-left: 1.6em;
+  text-indent: -1.6em;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.contenido a { color: var(--cea-azul-dia, #06538c); }
+body[data-tema="oscuro"] .contenido a { color: #8fb3ff; }
+.contenido code { font-size: 0.9em; }
+
+/* PDF: la hoja carta conserva las proporciones con que js/paginador.js repartió el texto
+   (unidad = 1 % del ancho de la hoja: 8,16 px). Este archivo se carga sin media, así que
+   va dentro de @media print y gana a pdf.css por especificidad. */
+@media print {
+  html body .pagina.pagina--fluida {
+    container-type: inline-size !important;
+    padding: calc(7 * 8.16px) calc(7.8 * 8.16px) calc(6 * 8.16px) calc(9.2 * 8.16px) !important;
+  }
+  html body .pagina.pagina--fluida.volteo__pagina--par {
+    padding: calc(7 * 8.16px) calc(9.2 * 8.16px) calc(6 * 8.16px) calc(7.8 * 8.16px) !important;
+  }
+  html body .pagina--fluida .pagina__cuerpo.contenido { display: block !important; }
+  .contenido .bloque-prompt { padding-bottom: 0.4em; }
+  html body .contenido .tabla { font-size: 0.86em !important; }
+  html body .contenido .tabla th, html body .contenido .tabla td { font-size: 1em !important; }
+  .contenido .figura video { display: none; }
+  .contenido .figura .poster-impresion { display: block !important; }
+  .contenido .boton--recurso { display: none; }
+}
+
+/* La ficha ya trae su etiqueta de escenario: se oculta la insignia automática de componentes.css */
+.pagina[data-tipo="capsula"] .pagina__cabecera:has(.etiqueta-escenario)::after { display: none !important; content: none !important; }
+
+/* PDF: misma geometría que en pantalla (cornisa, cabecera y pie en cqw), para que cada hoja
+   impresa se llene igual que la hoja que midió js/paginador.js. */
+@media print {
+  html body .pagina.pagina--fluida:not(.pagina--indice)::before {
+    margin-bottom: 3.4cqw !important;
+    padding-bottom: 1.4cqw !important;
+    font-size: 1.85cqw !important;
+    line-height: 1.2 !important;
+  }
+  html body .pagina.pagina--fluida .pagina__cabecera {
+    margin: 0 0 3.8cqw !important;
+    padding-bottom: 2.8cqw !important;
+  }
+  html body .pagina.pagina--fluida .pagina__pie {
+    box-sizing: border-box !important;
+    margin-top: auto !important;
+    padding-top: 1.8cqw !important;
+    min-height: 8.2cqw !important;   /* alto del botón «Índice» que hay en pantalla */
+    font-size: 1.9cqw !important;
+  }
+  .contenido a::after { content: none !important; }
+  .contenido a { text-decoration: none !important; }
+}
+
+/* Sección 7: los casos «En la práctica» se distinguen de la explicación */
+.contenido p.en-practica {
+  padding: 0.7em 0.95em;
+  border-left: 0.22em solid var(--cea-turquesa-dia, #0b7d90);
+  border-radius: 0 0.6em 0.6em 0;
+  background: color-mix(in srgb, #0b7d90 7%, transparent);
+}
+
+/* Imágenes ampliables (visor de js/paginador.js) */
+.contenido figure img { cursor: zoom-in; position: relative; z-index: 8; }
+.contenido figure img:focus-visible { outline: 0.2em solid var(--cea-violeta-dia, #7444e6); outline-offset: 0.2em; }
+.visor-imagen {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  padding: 3vmin;
+  background: rgba(13, 34, 39, 0.92);
+  cursor: zoom-out;
+}
+.visor-imagen:not(.abierto) { display: none !important; }
+.visor-imagen__marco { margin: 0; display: grid; gap: 0.8rem; justify-items: center; max-width: 96vw; }
+.visor-imagen__marco img {
+  max-width: 96vw; max-height: 86vh; width: auto; height: auto;
+  object-fit: contain; background: #fafbf7; border-radius: 10px; cursor: default;
+}
+.visor-imagen__marco figcaption { color: #e8efec; font-size: 0.95rem; text-align: center; max-width: 70ch; }
+.visor-imagen__cerrar {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 44px; height: 44px; border-radius: 999px;
+  border: 1.5px solid #6dcbd6; background: transparent; color: #e8efec;
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.visor-imagen__cerrar:hover, .visor-imagen__cerrar:focus-visible { background: rgba(109, 203, 214, 0.18); outline: none; }
+@media print { .visor-imagen { display: none !important; } }
+
+/* Proporción estricta: estilos heredados (componentes.css, libro.css) usaban rem/px dentro de la hoja.
+   Aquí todo pasa a em/cqw para que la hoja medida por js/paginador.js sea idéntica a la que se ve
+   en cualquier pantalla. */
+@media screen {
+  html body .pagina--fluida .contenido .tabla th,
+  html body .pagina--fluida .contenido .tabla thead th {
+    font-size: 0.88em !important;
+    line-height: 1.3 !important;
+    padding: 0.45em 0.6em !important;
+  }
+  html body .pagina--fluida .contenido .tabla th em { font-size: 1em !important; }
+  html body .pagina--fluida .contenido .tabla-contenedor { margin-bottom: 0 !important; }
+  html body .pagina--fluida .contenido input.casilla { width: 1.1em; height: 1.1em; margin: 0.15em 0 !important; font-size: 1em !important; }
+  html body .pagina--fluida .contenido .boton--recurso { min-height: 0 !important; padding: 0.55em 1.1em !important; }
+  html body .pagina--fluida .recuadro__titulo { row-gap: 0.4em !important; }
+  html body .pagina--fluida .pagina__pie { font-size: 1.85cqw !important; line-height: 1.2 !important; }
+  html body .pagina--fluida .pagina__volver {
+    min-height: 0 !important; height: 7cqw !important;
+    padding: 0 2.2cqw !important; font-size: 1.85cqw !important; line-height: 1 !important;
+  }
+  html body .pagina--fluida .pagina__volver svg { width: 2.6cqw !important; }
+}
+
+/* Autodiagnóstico interactivo y ruta sugerida (apartado 0) */
+.contenido .puntos { display: flex; gap: 0.35em; }
+.contenido button.punto {
+  width: 1.9em; height: 1.9em; padding: 0;
+  border: 0.08em solid var(--linea, #cad6d0); border-radius: 999px;
+  background: transparent; color: inherit;
+  font: 600 0.95em/1 var(--f-rotulo, monospace); cursor: pointer;
+  position: relative; z-index: 8;
+  transition: background-color .25s cubic-bezier(.16,1,.3,1), border-color .25s cubic-bezier(.16,1,.3,1);
+}
+.contenido button.punto:hover { border-color: var(--cea-violeta-dia, #7444e6); }
+.contenido button.punto:focus-visible { outline: 0.15em solid var(--cea-violeta-dia, #7444e6); outline-offset: 0.1em; }
+.contenido button.punto[aria-pressed="true"] { background: var(--cea-violeta-dia, #7444e6); border-color: var(--cea-violeta-dia, #7444e6); color: #fff; }
+.contenido .fila-total td { background: color-mix(in srgb, var(--cea-violeta-dia, #7444e6) 7%, transparent) !important; }
+.contenido .autodiagnostico__estado { display: block; font-size: 0.9em; color: var(--texto-2, #52656a); font-weight: 400; }
+.contenido .autodiagnostico__acciones { margin-top: 0.5em; text-align: right; }
+.contenido .boton-reiniciar {
+  position: relative; z-index: 8;
+  border: 0.08em solid var(--linea, #cad6d0); border-radius: 999px; background: transparent; color: var(--texto-2, #52656a);
+  padding: 0.3em 0.9em; font: 600 0.78em/1.2 var(--f-rotulo, monospace); cursor: pointer;
+}
+.contenido .boton-reiniciar:hover { border-color: var(--cea-violeta-dia, #7444e6); color: var(--cea-violeta-dia, #7444e6); }
+.contenido .tabla--rutas tr.es-sugerida td {
+  background: color-mix(in srgb, var(--cea-naranja-dia, #d95f06) 14%, transparent) !important;
+  font-weight: 600;
+}
+.contenido .tabla--rutas tr.es-sugerida td:first-child { box-shadow: inset 0.3em 0 0 var(--cea-naranja-dia, #d95f06); }
+.contenido .tabla--rutas a, .contenido .rutas__ir { position: relative; z-index: 8; }
+.contenido .rutas__resultado {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5em;
+  margin-top: 0.6em; padding: 0.6em 0.9em; border-radius: 0.7em;
+  border: 0.1em solid var(--cea-naranja-dia, #d95f06);
+  background: color-mix(in srgb, var(--cea-naranja-dia, #d95f06) 8%, transparent);
+}
+.contenido .rutas__resultado[hidden] { display: none; }
+.contenido .rutas__etiqueta { font-weight: 700; }
+.contenido .rutas__ir {
+  padding: 0.35em 1em; border-radius: 999px; background: var(--cea-naranja-dia, #d95f06); color: #fff !important;
+  text-decoration: none; font-weight: 600;
+}
+body[data-tema="oscuro"] .contenido .tabla--rutas tr.es-sugerida td { background: color-mix(in srgb, #f37012 22%, transparent) !important; }
+@media print { .contenido .autodiagnostico__acciones, .contenido .rutas__resultado { display: none !important; } }
+@media print {
+  /* En papel: los números quedan como círculos para marcar a mano */
+  html body .contenido .puntos { display: flex !important; gap: 0.3em; }
+  html body .contenido button.punto {
+    display: inline-grid !important; place-items: center; visibility: visible !important;
+    width: 1.7em; height: 1.7em; border: 0.08em solid #9ab0a9 !important; border-radius: 999px;
+    background: #fff !important; color: #183a43 !important; font-size: 0.85em;
+  }
+  html body .contenido .autodiagnostico__estado { display: none !important; }
+  html body .contenido output[data-total] { display: inline-block; min-width: 2em; border-bottom: 0.08em solid #183a43; color: transparent !important; }
+  html body .contenido .tabla--rutas tr td { background: none !important; box-shadow: none !important; font-weight: inherit; }
+}
+
+/* Ruta sugerida junto al autodiagnóstico y resaltado fuerte en la tabla de rutas */
+.contenido .ruta-rapida {
+  margin-top: 0.7em; padding: 0.7em 0.8em 0.6em;
+  border: 0.08em solid var(--linea, #cad6d0); border-radius: 0.8em;
+}
+.contenido .ruta-rapida__titulo { margin: 0 0 0.45em; font: 700 0.8em/1.2 var(--f-rotulo, monospace); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-2, #52656a); }
+.contenido .ruta-rapida__niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45em; margin: 0; padding: 0; list-style: none; }
+.contenido .ruta-rapida__niveles li {
+  display: grid; gap: 0.15em; padding: 0.5em 0.6em; margin: 0 !important;
+  border: 0.1em solid var(--linea, #cad6d0); border-radius: 0.6em; opacity: 0.75;
+  transition: background-color .3s cubic-bezier(.16,1,.3,1), opacity .3s cubic-bezier(.16,1,.3,1), transform .3s cubic-bezier(.16,1,.3,1);
+}
+.contenido .ruta-rapida__nombre { font-weight: 700; }
+.contenido .ruta-rapida__rango { font-size: 0.82em; color: var(--texto-2, #52656a); }
+.contenido .ruta-rapida__niveles li.es-sugerida {
+  opacity: 1; background: var(--cea-naranja-dia, #d95f06); border-color: var(--cea-naranja-dia, #d95f06); color: #fff;
+  transform: translateY(-0.12em);
+}
+.contenido .ruta-rapida__niveles li.es-sugerida .ruta-rapida__rango { color: #fff; }
+.contenido .ruta-rapida__niveles li.es-sugerida .ruta-rapida__nombre::before { content: "✓ "; }
+.contenido .ruta-rapida__acciones { display: flex; justify-content: space-between; align-items: center; gap: 0.5em; margin-top: 0.55em; }
+.contenido .ruta-rapida__acciones .boton-reiniciar { margin-left: auto; }
+.contenido .rutas__ir[hidden] { display: none; }
+
+.contenido .tabla--rutas tr.es-sugerida td {
+  background: var(--cea-naranja-dia, #d95f06) !important; color: #fff !important; font-weight: 600;
+}
+.contenido .tabla--rutas tr.es-sugerida td a, .contenido .tabla--rutas tr.es-sugerida td strong { color: #fff !important; }
+.contenido .tabla--rutas tr.es-sugerida td:first-child::before { content: "✓ "; }
+body[data-tema="oscuro"] .contenido .tabla--rutas tr.es-sugerida td { background: #f37012 !important; color: #0d2227 !important; }
+body[data-tema="oscuro"] .contenido .tabla--rutas tr.es-sugerida td a, body[data-tema="oscuro"] .contenido .tabla--rutas tr.es-sugerida td strong { color: #0d2227 !important; }
+body[data-tema="oscuro"] .contenido .ruta-rapida__niveles li.es-sugerida { background: #f37012; color: #0d2227; }
+body[data-tema="oscuro"] .contenido .ruta-rapida__niveles li.es-sugerida .ruta-rapida__rango { color: #0d2227; }
+@media print {
+  html body .contenido .ruta-rapida__acciones { display: none !important; }
+  html body .contenido .ruta-rapida__niveles li { opacity: 1; background: none !important; color: #183a43 !important; transform: none; }
+}
+
+/* Control visible para ampliar figuras */
+.contenido .ampliar-figura {
+  position: relative; z-index: 8;
+  display: inline-flex; align-items: center; gap: 0.35em;
+  margin: 0.35em auto 0; padding: 0.25em 0.8em;
+  border: 0.08em solid var(--linea, #cad6d0); border-radius: 999px; background: transparent;
+  color: var(--texto, #183a43); font: 600 0.78em/1.2 var(--f-rotulo, monospace); cursor: zoom-in;
+}
+.contenido .ampliar-figura svg { width: 1.2em; height: 1.2em; }
+.contenido .ampliar-figura:hover, .contenido .ampliar-figura:focus-visible { border-color: var(--cea-violeta-dia, #7444e6); color: var(--cea-violeta-dia, #7444e6); outline: none; }
+.contenido figure .ampliar-figura { display: flex; width: max-content; }
+@media print { .contenido .ampliar-figura { display: none !important; } }
+
+/* Fichas más compactas: buscan caber en un pliego (2 hojas) */
+.pagina--fluida[data-tipo="capsula"] .contenido { line-height: 1.5; }
+.pagina--fluida[data-tipo="capsula"] .contenido > * + * { margin-top: 0.7em; }
+.pagina--fluida[data-tipo="capsula"] .contenido h2 { margin-top: 1em; }
+.pagina--fluida[data-tipo="capsula"] .contenido .ficha__prompt { font-size: 0.86em; line-height: 1.45; }
+.pagina--fluida[data-tipo="capsula"] .contenido .recuadro { padding-top: 0.6em; padding-bottom: 0.6em; }
+
+/* Cornisa: las tildes de las mayúsculas (Á, É, Í) se recortaban por overflow + interlineado 1.2 */
+@media screen {
+  html body .pagina.pagina--fluida::before { line-height: 1.75 !important; padding-top: 0 !important; }
+}
+
+/* Cierre de ficha: dos recuadros lado a lado */
+.contenido .recuadros-par { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; align-items: stretch; }
+.contenido .recuadros-par > .recuadro { margin: 0 !important; }
+@media print { .contenido .recuadros-par { break-inside: avoid; } }

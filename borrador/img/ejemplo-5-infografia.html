@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>Trabajo final de Derecho Constitucional — Infografía en lenguaje claro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 1600px;
+      background: #fafbf7;
+      color: #183a43;
+      font-family: "Segoe UI", Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 1200px;
+      height: 1600px;
+      padding: 36px 46px 32px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      background: #fafbf7;
+    }
+
+    /* Header */
+    .header {
+      background: #0860a0;
+      color: #fafbf7;
+      border-radius: 20px;
+      padding: 24px 32px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: #1399b0;
+      color: #fafbf7;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .meta-pills {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pill {
+      background: rgba(250, 251, 247, 0.16);
+      border: 2px solid rgba(250, 251, 247, 0.35);
+      color: #fafbf7;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .header h1 {
+      font-size: 38px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header p {
+      font-size: 21px;
+      line-height: 1.32;
+      color: #eaf4f8;
+      font-weight: 400;
+    }
+
+    /* Section Title */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .section-label h2 {
+      font-size: 27px;
+      font-weight: 800;
+      color: #183a43;
+      letter-spacing: -0.01em;
+    }
+
+    /* Steps Route */
+    .steps-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .step-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #ffffff;
+      border: 2px solid #d9e4e7;
+      border-left-width: 8px;
+      border-radius: 16px;
+      padding: 13px 22px;
+    }
+
+    .step-1 { border-left-color: #0860a0; }
+    .step-2 { border-left-color: #1399b0; }
+    .step-3 { border-left-color: #8a5cf6; }
+    .step-4 { border-left-color: #f37012; }
+    .step-5 { border-left-color: #0860a0; }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fafbf7;
+      flex-shrink: 0;
+    }
+
+    .step-1 .step-num { background: #0860a0; }
+    .step-2 .step-num { background: #1399b0; }
+    .step-3 .step-num { background: #8a5cf6; }
+    .step-4 .step-num { background: #f37012; }
+    .step-5 .step-num { background: #0860a0; }
+
+    .step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .step-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: #183a43;
+      line-height: 1.2;
+    }
+
+    .step-desc {
+      font-size: 20.5px;
+      line-height: 1.32;
+      color: #294c56;
+    }
+
+    /* Bottom Grid: Evaluation + Glossary */
+    .bottom-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Evaluation Box */
+    .eval-box {
+      background: #eef6f8;
+      border: 2px solid #1399b0;
+      border-radius: 18px;
+      padding: 18px 24px 20px 24px;
+    }
+
+    .eval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 18px;
+    }
+
+    .eval-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fafbf7;
+      border: 2px solid #cfe3e8;
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+
+    .eval-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #1399b0;
+      color: #fafbf7;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .eval-text {
+      font-size: 20px;
+      line-height: 1.3;
+      color: #183a43;
+    }
+
+    .eval-text strong {
+      font-weight: 800;
+      color: #0860a0;
+    }
+
+    /* Glossary Box */
+    .glossary-box {
+      background: #f4f1fe;
+      border: 2px solid #8a5cf6;
+      border-radius: 18px;
+      padding: 18px 24px 20px 24px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .term-card {
+      background: #fafbf7;
+      border: 2px solid #dcd2fc;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .term-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #5b33c8;
+      line-height: 1.2;
+    }
+
+    .term-def {
+      font-size: 19px;
+      line-height: 1.34;
+      color: #183a43;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 2px solid #d9e4e7;
+      font-size: 18px;
+      color: #466670;
+      font-weight: 600;
+    }
+
+    .footer-tag {
+      color: #f37012;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Encabezado -->
+    <header class="header">
+      <div class="header-top">
+        <span class="kicker">Derecho Constitucional · Primer semestre</span>
+        <div class="meta-pills">
+          <span class="pill">Máx. 2 páginas</span>
+          <span class="pill">Entrega en aula virtual</span>
+        </div>
+      </div>
+      <h1>Trabajo final: análisis de una sentencia</h1>
+      <p>Guía en lenguaje claro con los pasos, los criterios de evaluación y los términos clave.</p>
+    </header>
+
+    <!-- Ruta de 5 pasos -->
+    <section class="steps-section">
+      <div class="section-label">
+        <span class="section-dot" style="background:#0860a0;"></span>
+        <h2>Siga esta ruta en cinco pasos</h2>
+      </div>
+      <div class="steps-list">
+        <article class="step-card step-1">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Elija una sentencia de la lista del curso</div>
+            <div class="step-desc">Seleccione un fallo de la Corte Constitucional disponible en el programa y léalo completo.</div>
+          </div>
+        </article>
+
+        <article class="step-card step-2">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Identifique el derecho fundamental protegido</div>
+            <div class="step-desc">Señale qué derecho estaba en riesgo y a qué persona o grupo afectaba el caso.</div>
+          </div>
+        </article>
+
+        <article class="step-card step-3">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Explique el problema jurídico y la decisión</div>
+            <div class="step-desc">Resuma la pregunta que resolvió la Corte, qué decidió y cuáles fueron sus argumentos centrales.</div>
+          </div>
+        </article>
+
+        <article class="step-card step-4">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Escriba su opinión argumentada</div>
+            <div class="step-desc">Explique si está de acuerdo o no con la decisión y sustente su postura con razones claras.</div>
+          </div>
+        </article>
+
+        <article class="step-card step-5">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-title">Revise la extensión y suba su trabajo</div>
+            <div class="step-desc">Verifique que el texto no supere dos páginas y entréguelo en el aula virtual en la fecha indicada en el programa del curso.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Evaluación y Glosario -->
+    <div class="bottom-section">
+      <section class="eval-box">
+        <div class="section-label">
+          <span class="section-dot" style="background:#1399b0;"></span>
+          <h2>Cómo se evalúa</h2>
+        </div>
+        <div class="eval-grid">
+          <div class="eval-item">
+            <div class="eval-badge">1</div>
+            <div class="eval-text"><strong>Derecho identificado:</strong> señala con precisión el derecho fundamental del caso.</div>
+          </div>
+          <div class="eval-item">
+            <div class="eval-badge">2</div>
+            <div class="eval-text"><strong>Comprensión del fallo:</strong> explica con claridad el problema jurídico y la decisión.</div>
+          </div>
+          <div class="eval-item">
+            <div class="eval-badge">3</div>
+            <div class="eval-text"><strong>Postura argumentada:</strong> respalda la opinión con razones coherentes, no solo gustos.</div>
+          </div>
+          <div class="eval-item">
+            <div class="eval-badge">4</div>
+            <div class="eval-text"><strong>Forma y entrega:</strong> redacción clara, máximo dos páginas y envío puntual.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glossary-box">
+        <div class="section-label">
+          <span class="section-dot" style="background:#8a5cf6;"></span>
+          <h2>Glosario básico</h2>
+        </div>
+        <div class="glossary-grid">
+          <div class="term-card">
+            <div class="term-title">Derecho fundamental</div>
+            <div class="term-def">Derecho esencial de toda persona, reconocido en la Constitución (como la vida, la salud o la igualdad), que el Estado debe proteger de forma directa.</div>
+          </div>
+          <div class="term-card">
+            <div class="term-title">Tutela</div>
+            <div class="term-def">Mecanismo rápido para pedirle a un juez la protección inmediata de un derecho fundamental cuando está siendo vulnerado o amenazado.</div>
+          </div>
+          <div class="term-card">
+            <div class="term-title">Sentencia</div>
+            <div class="term-def">Decisión escrita y oficial con la que un juez o una corte resuelve un caso y expone las razones jurídicas que sustentan su fallo.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pie -->
+    <footer class="footer">
+      <span>Versión en lenguaje claro · Complementa las instrucciones completas del curso</span>
+      <span class="footer-tag">Entrega: fecha indicada en el programa del curso</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* =========================================================
+   Cartilla IA — maquetación del PDF descargable (Claude)
+   Se carga DESPUÉS de impresion.css, solo para impresión.
+   Hoja carta sin márgenes de impresora: la tapa va a sangre
+   y cada página lleva sus propios márgenes internos, con el pie
+   (número de página) anclado abajo.
+   El PDF se genera con docs/generar-pdf.ps1 (Chrome sin interfaz).
+   ========================================================= */
+
+@page { size: letter; margin: 0; }
+
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; }
+
+  /* ---------- Tapa: primera hoja, a sangre ---------- */
+  .volteo__camara-tapa,
+  .volteo__cubierta {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important; height: auto !important;
+    transform: none !important; opacity: 1 !important;
+    perspective: none !important; filter: none !important;
+  }
+  .mesa .tapa,
+  .tapa,
+  #portada {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    box-sizing: border-box !important;
+    width: 8.5in !important; height: 11in !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    transform: none !important; opacity: 1 !important; visibility: visible !important;
+    border-radius: 0 !important; box-shadow: none !important; filter: none !important;
+    overflow: hidden !important;
+    break-after: page; page-break-after: always;
+    container-type: inline-size;
+  }
+  .tapa__interior { height: 100% !important; overflow: hidden !important; }
+  .tapa__acciones,
+  .tapa .boton,
+  .volteo__tapa-reflejo,
+  .volteo__tapa-luz,
+  .volteo__tapa-raster { display: none !important; }
+  .tapa img { opacity: 1 !important; }
+  /* Contratapa: el motor la monta dentro de #paginas, antes de las páginas.
+     En el PDF va como última hoja. */
+  #paginas { display: flex !important; flex-direction: column !important; }
+  .volteo__camara-tapa--trasera { order: 9999; }
+  #contratapa { break-before: page; page-break-before: always; break-after: auto !important; page-break-after: auto !important; }
+  /* El aviso «pendiente» de la tapa no va en el PDF */
+  .tapa__nota { display: none !important; }
+
+  /* ---------- Páginas: una hoja carta cada una ---------- */
+  .js .pagina,
+  .pagina,
+  .volteo__pagina--par,
+  .volteo__pagina--impar {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 8.5in !important;
+    height: 11in !important;
+    padding: .75in .85in .6in !important;
+    overflow: hidden !important;
+    break-inside: avoid;
+    container-type: normal !important;
+  }
+  .pagina__cuerpo {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  .pagina--indice .pagina__cuerpo { justify-content: flex-start !important; }
+
+  /* Marca «Contenido en elaboración» centrada en el espacio libre */
+  .pagina__vacia {
+    margin: auto !important;
+    align-self: center !important;
+  }
+
+  /* Pie con el número de página, siempre al fondo de la hoja */
+  .pagina__pie,
+  .volteo__pagina--par .pagina__pie {
+    margin-top: auto !important;
+    padding-top: .12in !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+  }
+  .volteo__pagina--par .pagina__pie { justify-content: flex-start !important; }
+  .pagina__volver { display: none !important; }
+
+  /* Índice: espaciado medido para la hoja carta */
+  .pagina--indice .tdc { margin-top: .1in !important; }
+  .pagina--indice .tdc li { margin: 0 !important; padding-block: .035in !important; }
+  .pagina--indice .tdc a { color: var(--texto) !important; text-decoration: none !important; }
+  .pagina--indice .tdc a::after { content: none !important; }
+}

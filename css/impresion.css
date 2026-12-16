@@ -1,0 +1,317 @@
+/* =========================================================
+   Cartilla IA para docentes — hoja de impresión
+   Responsable: Antigravity (Magneto). Marca: CEA (MARCA.md).
+   Adaptada al DOM del libro físico (#mesa, #portada.tapa, #paginas.volteo__pliego).
+   Una página por hoja carta, sin la tapa 3D ni capas del motor de volteo.
+   Modos soportados:
+     1) Libro completo (por defecto): las 30 .pagina en hojas carta
+     2) Página o cápsula suelta: body.imprimiendo-pagina + .pagina.se-imprime
+     3) Componente suelto: body.imprimiendo-componente + .se-imprime
+   ========================================================= */
+
+@page {
+  size: letter;
+  margin: 16mm 15mm 18mm 15mm;
+}
+
+@media print {
+  /* Forzar modo claro legible en papel, incluso desde tema oscuro */
+  html,
+  body,
+  body[data-tema="oscuro"] {
+    --fondo: #ffffff;
+    --hoja: #ffffff;
+    --texto: #183a43;
+    --texto-2: #52656a;
+    --linea: #cad6d0;
+    --acento: #7444e6;
+    --acento-suave: #f3f1fa;
+
+    background: #ffffff !important;
+    color: #183a43 !important;
+    font-size: 10.5pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Ocultar tapa 3D, escritorio decorativo, capas del motor de volteo, navegación y controles */
+  .saltar,
+  .escritorio,
+  .tapa,
+  .barra,
+  .indice,
+  .velo,
+  .paso,
+  .progreso,
+  .boton-indice,
+  .barra__acciones,
+  .recurso-practico__acciones,
+  .ficha__copiar,
+  .volteo__animacion,
+  .volteo__guarda,
+  .volteo__canto,
+  .volteo__lomo,
+  .volteo__sombra,
+  .volteo__control,
+  .volteo__brillo,
+  .volteo__tapa-dorso,
+  .volteo__tapa-canto,
+  .volteo__canto-tapa,
+  .volteo__tapa-brillo,
+  .volteo__camara-tapa,
+  .volteo__cubierta,
+  .no-imprimir,
+  [data-no-imprimir],
+  button,
+  .boton {
+    display: none !important;
+  }
+
+  /* Desactivar la mesa, geometría de pliego y contenedores de pantalla */
+  .mesa,
+  .libro,
+  .libro[hidden],
+  .js body:not(.iniciado) .libro,
+  .escenario,
+  .hoja,
+  .volteo__pliego {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    perspective: none !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  /* Libro completo: todas las .pagina visibles, una por hoja carta */
+  .js .pagina,
+  .pagina,
+  .volteo__pagina--par,
+  .volteo__pagina--impar {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .pagina:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .pagina:not(.pagina--indice)::before {
+    content: attr(data-titulo);
+    text-align: left;
+    margin-bottom: 0.9rem;
+  }
+
+  .pagina__cabecera {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .pagina__titulo {
+    font-size: 20pt;
+  }
+
+  .pagina__pregunta {
+    font-size: 11.5pt;
+  }
+
+  .pagina__cuerpo {
+    display: block;
+    font-size: 10.5pt;
+  }
+
+  .pagina__cuerpo p,
+  .pagina__cuerpo li {
+    max-width: none;
+  }
+
+  .pagina__pie,
+  .volteo__pagina--par .pagina__pie {
+    flex-direction: row;
+    margin-top: 2rem;
+    padding-top: 0.65rem;
+  }
+
+  .pagina__vacia {
+    margin: 4rem auto !important;
+    background: #ffffff !important;
+  }
+
+  /* Control de cortes de página */
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .recuadro,
+  .ficha__bloque,
+  .ficha__pasos > li,
+  .ficha__condiciones > li,
+  .senales > li,
+  .recurso-practico,
+  .objetivo,
+  .referencias > li,
+  .glosario > div,
+  .glosario__item,
+  .tdc > li,
+  figure,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Recuadros, fichas y bloques en papel */
+  .recuadro {
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+  }
+
+  .ficha {
+    gap: 0.9rem;
+  }
+
+  .ficha__bloque {
+    padding: 0.9rem 1rem;
+  }
+
+  .ficha__prompt {
+    background: #f6f5fb !important;
+    color: #183a43 !important;
+    border-color: #7444e6 !important;
+    font-size: 9pt;
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+
+  /* Tablas sin recorte horizontal */
+  .tabla-contenedor {
+    overflow: visible !important;
+    border-radius: 6px;
+  }
+
+  .tabla {
+    min-width: 0 !important;
+  }
+
+  .tabla thead {
+    display: table-header-group;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: 0.5rem 0.65rem;
+    font-size: 9.2pt;
+  }
+
+  /* Formularios y listas verificables legibles en papel */
+  input,
+  textarea,
+  select {
+    color: #183a43 !important;
+    background: #ffffff !important;
+    border: 1px solid #9ab0a9 !important;
+  }
+
+  /* URLs visibles en enlaces externos (no en enlaces internos # de la TDC) */
+  a {
+    color: #183a43 !important;
+    text-decoration: underline;
+  }
+
+  .tdc a {
+    text-decoration: none;
+  }
+
+  a[href^="http://"]::after,
+  a[href^="https://"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--f-rotulo);
+    font-size: 0.8em;
+    color: #52656a;
+    word-break: break-all;
+  }
+
+  a.sin-url-impresa::after,
+  .referencias a::after {
+    content: none !important;
+  }
+
+  /* Texto pendiente más sobrio en impresión */
+  .pendiente:not(.ficha__prompt),
+  [data-pendiente]:not(.ficha__prompt) {
+    background: transparent !important;
+    border-color: #b46a2c !important;
+  }
+
+  /* =========================================================
+     MODO 2: IMPRIMIR UNA SOLA PÁGINA O CÁPSULA
+     body.imprimiendo-pagina + .pagina.se-imprime
+     ========================================================= */
+  body.imprimiendo-pagina .pagina:not(.se-imprime) {
+    display: none !important;
+  }
+
+  body.imprimiendo-pagina .pagina.se-imprime {
+    display: block !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  /* =========================================================
+     MODO 3: IMPRIMIR UN COMPONENTE SUELTO
+     body.imprimiendo-componente + .se-imprime
+     ========================================================= */
+  body.imprimiendo-componente .pagina:not(:has(.se-imprime)) {
+    display: none !important;
+  }
+
+  body.imprimiendo-componente .pagina:has(.se-imprime) {
+    display: block !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  body.imprimiendo-componente .pagina:has(.se-imprime) > :not(.se-imprime):not(:has(.se-imprime)),
+  body.imprimiendo-componente .pagina__cuerpo > :not(.se-imprime):not(:has(.se-imprime)),
+  body.imprimiendo-componente .ficha > :not(.se-imprime):not(:has(.se-imprime)),
+  body.imprimiendo-componente .recurso-practico:has(.se-imprime) > :not(.se-imprime):not(:has(.se-imprime)) {
+    display: none !important;
+  }
+
+  body.imprimiendo-componente .se-imprime {
+    display: block !important;
+    margin: 0 !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+}

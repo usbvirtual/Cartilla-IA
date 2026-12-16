@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <filter id="sombra" x="-25%" y="-25%" width="157%" height="157%">
+      <feDropShadow dx="4" dy="7" stdDeviation="6" flood-color="#0d2227" flood-opacity=".27"/>
+    </filter>
+    <filter id="hojas" x="-15%" y="-15%" width="137%" height="140%">
+      <feDropShadow dx="1.7" dy="2.4" stdDeviation="1.9" flood-color="#0d2227" flood-opacity=".26"/>
+    </filter>
+    <linearGradient id="maceta" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d9cabb"/>
+      <stop offset=".55" stop-color="#a78772"/>
+      <stop offset="1" stop-color="#775949"/>
+    </linearGradient>
+    <radialGradient id="tierra" cx=".35" cy=".32" r=".78">
+      <stop stop-color="#56483b"/>
+      <stop offset="1" stop-color="#292821"/>
+    </radialGradient>
+    <linearGradient id="hoja-clara" x1="0" y1="0" x2="1" y2=".85">
+      <stop stop-color="#a7b69b"/>
+      <stop offset=".54" stop-color="#718867"/>
+      <stop offset="1" stop-color="#415d49"/>
+    </linearGradient>
+    <linearGradient id="hoja-oscura" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#799574"/>
+      <stop offset=".5" stop-color="#4f7459"/>
+      <stop offset="1" stop-color="#294b40"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#sombra)">
+    <circle cx="100" cy="102" r="54" fill="url(#maceta)" stroke="#815f4d" stroke-width="1.1"/>
+    <circle cx="100" cy="102" r="48.8" fill="#d4bdab"/>
+    <circle cx="100" cy="102" r="45" fill="url(#tierra)" stroke="#785f50" stroke-width="2"/>
+    <path d="M50 95a51 51 0 0 1 41-43m32 93a50 50 0 0 0 27-31" fill="none" stroke="#f5e1cb" stroke-opacity=".52" stroke-linecap="round"/>
+    <g fill="#c0a88a" opacity=".52">
+      <ellipse cx="71" cy="111" rx="3" ry="1.8" transform="rotate(24 71 111)"/>
+      <ellipse cx="126" cy="115" rx="3.6" ry="2.1" transform="rotate(-17 126 115)"/>
+      <ellipse cx="102" cy="137" rx="3.8" ry="1.6"/>
+      <circle cx="65" cy="91" r="1.3"/><circle cx="124" cy="129" r="1.2"/><circle cx="104" cy="68" r="1.5"/>
+    </g>
+  </g>
+  <g filter="url(#hojas)" stroke="#315344" stroke-width=".8" stroke-linejoin="round">
+    <path fill="url(#hoja-oscura)" d="M100 103C81 88 79 65 64 55 53 47 41 49 30 47c5 14 9 31 23 42 13 10 28 6 47 14Z"/>
+    <path fill="url(#hoja-clara)" d="M100 104C91 83 87 77 86 59c-1-22 8-35 17-42 2 13 17 27 13 51-2 16-10 24-16 36Z"/>
+    <path fill="url(#hoja-oscura)" d="M102 105c13-9 10-26 21-40 8-11 20-18 41-20-6 19-14 36-29 45-10 6-21 7-33 15Z"/>
+    <path fill="url(#hoja-clara)" d="M101 108c12-9 26-13 41-10 19 4 27 14 34 25-14-2-26 8-47-1-10-4-17-11-28-14Z"/>
+    <path fill="url(#hoja-oscura)" d="M101 109c14 6 29 16 33 31 5 16-1 29-3 42-13-9-28-18-32-36-4-13 2-25 2-37Z"/>
+    <path fill="url(#hoja-clara)" d="M98 108c-12 6-23 11-28 23-7 17 2 32 0 46 17-9 25-19 29-33 3-12-2-24-1-36Z"/>
+    <path fill="url(#hoja-oscura)" d="M96 105c-17-9-34-6-46 0-12 7-17 17-28 22 13 6 29 8 42 2 14-6 23-17 32-24Z"/>
+    <path fill="url(#hoja-clara)" d="M100 108c-11-7-24-11-30-20-5-7-5-14-7-21 16 4 31 8 36 18 3 6 0 14 1 23Z"/>
+    <path fill="url(#hoja-clara)" d="M101 105c-2-12 4-23 12-28 6-4 14-4 21-10-1 12-2 23-12 30-7 5-16 4-21 8Z"/>
+  </g>
+  <g fill="none" stroke="#e0e8c9" stroke-opacity=".41" stroke-width="1" stroke-linecap="round">
+    <path d="M98 100C78 78 61 64 39 52m61 46c1-22 6-44 3-73m3 77c18-18 27-37 50-49m-48 54c23-3 43 2 60 13m-65-4c9 16 17 29 25 56m-32-57c-10 18-14 36-22 53m17-60c-21 4-39 14-62 18m67-26c-8-10-15-15-25-27m34 28c7-9 14-14 23-24"/>
+  </g>
+</svg>

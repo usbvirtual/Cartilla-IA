@@ -1,0 +1,833 @@
+@media screen {
+  html.js,
+  html.js body {
+    overflow: clip;
+  }
+
+  #mesa {
+    --volteo-reserva: clamp(0.75rem, 5dvh, 2.25rem);
+    --volteo-altura: max(1px, calc(100dvh - var(--barra-alto) - var(--volteo-reserva)));
+    --volteo-margen: clamp(2rem, 4vw, 4rem);
+    block-size: 100dvh;
+    min-block-size: 0;
+    overflow: clip;
+  }
+
+  .mesa > .tapa {
+    inline-size: min(100%, calc(var(--volteo-altura) * 8.5 / 11));
+    min-inline-size: 0;
+  }
+
+  .mesa .tapa {
+    container-type: size;
+  }
+
+  .mesa .tapa__interior {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    min-block-size: 0;
+    gap: min(1.25rem, 2.5cqb);
+    padding-block: min(1.6rem, 4cqb);
+    overflow: clip;
+  }
+
+  .mesa .tapa__simbolo {
+    max-inline-size: 42cqb;
+    max-block-size: 100%;
+    min-block-size: 0;
+    padding: min(5%, 3cqb);
+  }
+
+  .mesa .tapa .boton {
+    min-block-size: min(2.75rem, 10cqb);
+  }
+
+  .mesa .tapa [hidden] {
+    display: none;
+  }
+
+  .mesa .tapa__titulo {
+    font-size: min(2.55rem, 7.4cqb);
+  }
+
+  #libro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--barra-alto) minmax(0, 1fr);
+    min-inline-size: 0;
+    block-size: 100%;
+  }
+
+  #libro .barra {
+    min-inline-size: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  #contenido {
+    display: grid;
+    place-items: center;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding-inline: var(--volteo-margen);
+    overflow: clip;
+    overflow-clip-margin: var(--barra-alto);
+  }
+
+  .hoja.volteo__pliego {
+    --volteo-caras: 1;
+    --volteo-ancho: calc(100% / var(--volteo-caras));
+    position: relative;
+    inline-size: min(100%, calc(var(--volteo-altura) * 8.5 / 11 * var(--volteo-caras)));
+    max-inline-size: none;
+    aspect-ratio: calc(8.5 * var(--volteo-caras)) / 11;
+    margin-inline: auto;
+    perspective: max(3000px, calc(var(--volteo-altura) * 4));
+    perspective-origin: left center;
+    will-change: transform;
+  }
+
+  /* Con zoom se quita la capa fija: si no, Chrome estira la imagen rasterizada a 100 %
+     y el texto se ve borroso. Al cambiar de página el zoom vuelve a 100 % y la capa regresa. */
+  body.zoom-activo .hoja.volteo__pliego:not(.zoom-moviendo) {
+    will-change: auto;
+  }
+
+  #paginas.volteo__pliego {
+    box-shadow: none;
+  }
+
+  .volteo__sombra-encuadernacion {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: 0 24px 48px -14px color-mix(in srgb, var(--cea-noche) 45%, transparent);
+  }
+
+  .mesa .volteo__camara-tapa,
+  .mesa .volteo__tapa-sombra {
+    position: absolute;
+    inset: 0 auto 0 0;
+    inline-size: var(--volteo-ancho);
+    pointer-events: none;
+  }
+
+  .volteo__camara-tapa {
+    z-index: 7;
+    perspective: 2000px;
+    perspective-origin: left center;
+    transform: translateZ(0);
+    visibility: hidden;
+  }
+
+  .volteo__camara-tapa--trasera {
+    perspective-origin: right center;
+  }
+
+  .volteo__camara-tapa--activa,
+  .libro-cerrado:not(.libro-contratapa) .volteo__camara-tapa:not(.volteo__camara-tapa--trasera),
+  .libro-contratapa .volteo__camara-tapa--trasera {
+    visibility: visible;
+  }
+
+  .volteo__cubierta {
+    --volteo-grosor-tapa: 5px;
+    position: absolute;
+    inset: 0;
+    transform: translateZ(0) rotateY(-180deg);
+    transform-origin: left center;
+    transform-style: preserve-3d;
+  }
+
+  .volteo__camara-tapa--trasera .volteo__cubierta {
+    transform: translateZ(0) rotateY(180deg);
+    transform-origin: right center;
+  }
+
+  #paginas .volteo__cubierta > .tapa,
+  .volteo__cubierta > .volteo__tapa-dorso {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  #paginas .volteo__cubierta > .tapa {
+    transform: translateZ(0);
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 10px 14px 28px -8px rgb(13 34 39 / .35);
+  }
+
+  .volteo__cubierta > .volteo__tapa-dorso {
+    transform: translateZ(calc(-1 * var(--volteo-grosor-tapa))) rotateY(180deg);
+    opacity: 0;
+  }
+
+  .volteo__tapa-canto {
+    position: absolute;
+    inset: 0 auto 0 100%;
+    inline-size: var(--volteo-grosor-tapa);
+    transform: rotateY(90deg);
+    transform-origin: left center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    opacity: 0;
+  }
+
+  .volteo__camara-tapa--trasera .volteo__tapa-canto {
+    inset-inline-start: auto;
+    inset-inline-end: 100%;
+    transform: rotateY(-90deg);
+    transform-origin: right center;
+  }
+
+  .volteo__tapa-reflejo {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow: clip;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .volteo__tapa-textura {
+    position: relative;
+    display: inline-grid;
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .tapa__simbolo > .volteo__tapa-textura {
+    inline-size: 100%;
+  }
+
+  #paginas .volteo__tapa-textura > .volteo__tapa-raster {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    opacity: 0;
+  }
+
+  #paginas .volteo__tapa-textura > img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  #paginas .volteo__camara-tapa--activa .volteo__tapa-textura > img {
+    will-change: opacity;
+  }
+
+  .volteo__tapa-luz {
+    position: absolute;
+    inset: -30% auto -30% 0;
+    inline-size: 52%;
+    opacity: 0;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / .10) 38%,
+      rgb(255 255 255 / .43) 52%, transparent 76%);
+  }
+
+  .mesa .volteo__tapa-sombra {
+    z-index: 3;
+    opacity: 0;
+    transform-origin: left center;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cea-noche) 72%, transparent), transparent);
+  }
+
+  .volteo__camara-tapa--activa .volteo__tapa-luz,
+  .libro-volteando:has(.volteo__camara-tapa--activa) .volteo__tapa-sombra {
+    will-change: transform, opacity;
+  }
+
+  .libro-cerrado:not(.libro-contratapa) .volteo__camara-tapa:not(.volteo__camara-tapa--trasera) .volteo__cubierta {
+    transform: translateZ(0) rotateY(-.006deg);
+    will-change: transform;
+  }
+
+  .libro-contratapa .volteo__camara-tapa--trasera .volteo__cubierta {
+    transform: translateZ(0) rotateY(.006deg);
+  }
+
+  .libro-cerrado:not(.libro-contratapa, .libro-volteando) #paginas .volteo__cubierta > #portada,
+  .libro-contratapa:not(.libro-volteando) #paginas .volteo__cubierta > #contratapa {
+    pointer-events: auto;
+  }
+
+  .libro-cerrado :is(.barra, .paso, .volteo__lomo,
+    .volteo__sombra-encuadernacion) {
+    opacity: 0;
+  }
+
+  .libro-cerrado:not(.libro-contratapa) :is(.volteo__guarda--izquierda, .volteo__canto--izquierdo),
+  .libro-contratapa .volteo__canto--derecho,
+  .libro-entre-tapas :is(.volteo__guarda, .volteo__canto) {
+    opacity: 0;
+  }
+
+  .mesa .volteo__tapa-sombra--trasera {
+    transform-origin: right center;
+    background: linear-gradient(270deg, color-mix(in srgb, var(--cea-noche) 72%, transparent), transparent);
+  }
+
+  .libro-contratapa .volteo__control--anterior {
+    z-index: 8;
+  }
+
+  .libro-cerrado :is(.barra, .paso__enlace) {
+    pointer-events: none;
+  }
+
+  .libro-cerrado:not(.libro-contratapa) #portada,
+  .volteo__camara-tapa--activa #portada,
+  .volteo__camara-tapa--activa .volteo__cubierta {
+    will-change: transform;
+  }
+
+  .volteo__pliego > .pagina,
+  .volteo__pliego > .volteo__guarda {
+    position: absolute;
+    inset: 0 auto 0 0;
+    inline-size: var(--volteo-ancho);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  html.js #paginas .pagina,
+  html.js #paginas .pagina__cuerpo,
+  #paginas .tabla-contenedor {
+    overflow: clip !important;
+  }
+
+  .volteo__pliego > .pagina,
+  .volteo__cara > .pagina {
+    container-type: size;
+  }
+
+  .volteo__pliego > .pagina {
+    z-index: 1;
+  }
+
+  #paginas .tdc {
+    gap: min(.22rem, .38cqb);
+  }
+
+  #paginas .tdc a {
+    grid-template-columns: min(1.6rem, 5cqi) minmax(0, auto) minmax(0, 1fr) min-content;
+    padding-block: min(.28rem, .43cqb);
+  }
+
+  #paginas .tdc__n {
+    block-size: min(1.24rem, 4.1cqb);
+    inline-size: min(1.3rem, 5cqi);
+  }
+
+  #paginas .tdc__t {
+    font-size: min(.92rem, 3.25cqb);
+  }
+
+  #paginas .paso {
+    position: absolute;
+    z-index: 6;
+    inset: 0 -2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-inline-size: none;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  #paginas .paso__enlace {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    min-block-size: 0;
+    padding: 0;
+    text-align: center;
+    pointer-events: auto;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  #paginas .paso__enlace::before {
+    content: "‹";
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  #paginas .paso__enlace--sig::before {
+    content: "›";
+  }
+
+  #paginas .paso__enlace > span {
+    display: none;
+  }
+
+  .mesa .indice {
+    overflow: clip;
+    padding-block: .8rem;
+  }
+
+  .mesa .indice__ruta {
+    max-block-size: 5rem;
+    overflow: clip;
+    margin-block-end: .7rem;
+  }
+
+  .mesa .indice__grupo {
+    margin-block-end: .4rem;
+  }
+
+  .mesa .indice li > a {
+    display: grid;
+    align-items: center;
+    height: 38px;
+    padding-block: .2rem;
+  }
+
+  .mesa .indice__texto {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: clip;
+  }
+
+  .volteo__indice-pasos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem;
+    margin-block-start: .6rem;
+  }
+
+  .volteo__indice-pasos .boton {
+    inline-size: 2.75rem;
+  }
+
+  .volteo__indice-pasos > span {
+    font-size: .85rem;
+  }
+
+  .volteo__pliego > .pagina:not(.volteo__pagina--visible) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .volteo__pliego > .volteo__guarda--izquierda,
+  .volteo__lomo {
+    display: none;
+  }
+
+  .volteo__canto {
+    position: absolute;
+    z-index: 0;
+    inset-block: 0.35%;
+    inline-size: var(--volteo-grosor, 0px);
+    pointer-events: none;
+  }
+
+  .volteo__canto--izquierdo {
+    inset-inline-end: 100%;
+    transform-origin: right center;
+  }
+
+  .volteo__canto--derecho {
+    inset-inline-start: 100%;
+    transform-origin: left center;
+  }
+
+  .volteo__sombra {
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 0 auto;
+    inline-size: var(--volteo-ancho);
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 4%,
+      color-mix(in srgb, var(--cea-noche) 72%, transparent) 49%,
+      transparent 95%
+    );
+  }
+
+  .volteo__marco-sombra {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .volteo__animacion {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  .volteo__hoja {
+    position: absolute;
+    inset: 0 auto 0 0;
+    inline-size: var(--volteo-ancho);
+    transform-origin: right center;
+    transform-style: preserve-3d;
+  }
+
+  .volteo__hoja--retroceso {
+    transform-origin: left center;
+  }
+
+  .volteo__cara {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .volteo__cara--dorso {
+    transform: rotateY(180deg);
+  }
+
+  .volteo__cara > :is(.pagina, .tapa, .volteo__guarda, .volteo__tapa-dorso) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    min-block-size: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .volteo__brillo {
+    position: absolute;
+    inset: 0 -36%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 19%,
+      color-mix(in srgb, white 14%, transparent) 42%,
+      color-mix(in srgb, white 38%, transparent) 50%,
+      color-mix(in srgb, var(--cea-noche) 22%, transparent) 60%,
+      color-mix(in srgb, var(--cea-noche) 36%, transparent) 73%,
+      transparent 94%
+    );
+  }
+
+  .volteo__cara--dorso > .volteo__brillo {
+    background: linear-gradient(
+      90deg,
+      transparent 7%,
+      color-mix(in srgb, var(--cea-noche) 34%, transparent) 25%,
+      color-mix(in srgb, var(--cea-noche) 16%, transparent) 47%,
+      color-mix(in srgb, white 28%, transparent) 58%,
+      transparent 80%
+    );
+  }
+
+  .volteo__cilindro,
+  .volteo__tira {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .volteo__tira {
+    inset-inline-end: auto;
+  }
+
+  .volteo__reposo {
+    opacity: 0;
+  }
+
+  .volteo__reposo--dorso {
+    transform: translate3d(-100%, 0, -.5px);
+  }
+
+  .volteo__hoja--retroceso .volteo__reposo--dorso {
+    transform: translate3d(100%, 0, -.5px);
+  }
+
+  .volteo__tira > .volteo__cara {
+    overflow: clip;
+    clip-path: inset(0);
+  }
+
+  .volteo__tira > .volteo__cara > :is(.pagina, .volteo__guarda) {
+    inset-inline-end: auto;
+    inset-block-end: auto;
+    overflow: clip;
+    opacity: 1;
+  }
+
+  .volteo__cara > .volteo__muestra-raster {
+    container-type: normal;
+    padding: 0;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    box-shadow: none;
+  }
+
+  .volteo__muestra-raster::before {
+    content: none !important;
+  }
+
+  .volteo__luz-tira,
+  .volteo__sombra-tira {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 2;
+    background: white;
+  }
+
+  .volteo__tinta-tira {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .volteo__tinta--inicio {
+    mask-image: linear-gradient(90deg, #000, transparent);
+  }
+
+  .volteo__tinta--fin {
+    mask-image: linear-gradient(90deg, transparent, #000);
+  }
+
+  .volteo__sombra-tira {
+    background: var(--cea-noche);
+  }
+
+  body.zoom-activo #paginas .paso__enlace {
+    pointer-events: none;
+  }
+
+  .volteo__sombra--curl {
+    inset: 0 auto auto 0;
+    block-size: 245%;
+    transform-origin: center;
+  }
+
+  .mesa .volteo__sombra.volteo__sombra--curl {
+    inline-size: var(--volteo-ancho);
+    background: linear-gradient(90deg, transparent 15%,
+      color-mix(in srgb, var(--cea-noche) 63%, transparent) 49%,
+      color-mix(in srgb, var(--cea-noche) 27%, transparent) 61%, transparent 86%);
+    border-radius: 0;
+  }
+
+  .libro-volteando :is(.volteo__hoja, .volteo__canto) {
+    will-change: transform;
+  }
+
+  .libro-volteando :is(.volteo__brillo, .volteo__sombra) {
+    will-change: transform, opacity;
+  }
+
+  .volteo__cilindro,
+  .volteo__tira {
+    will-change: transform;
+  }
+
+  .libro-volteando .volteo__animacion--fundido {
+    will-change: opacity;
+  }
+
+  :is(.libro-abriendo, .libro-cerrando) :is(
+    .barra, .paso, .volteo__pliego > .volteo__pagina--visible,
+    .volteo__pliego > .volteo__guarda, .volteo__canto, .volteo__lomo
+  ) {
+    will-change: opacity;
+  }
+
+  .volteo__animacion--fundido :is(.volteo__cara--dorso, .volteo__brillo) {
+    display: none;
+  }
+
+  .volteo__control {
+    --volteo-borde: clamp(14px, 2vw, 22px);
+    position: absolute;
+    z-index: 5;
+    inset-block: 0;
+    inline-size: var(--volteo-borde);
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .volteo__control[hidden] {
+    display: none;
+  }
+
+  .volteo__control--anterior {
+    inset-inline-start: 0;
+  }
+
+  .volteo__control--siguiente {
+    inset-inline-end: 0;
+  }
+
+  .volteo__control--anterior:not(.volteo__control--esquina) {
+    inset-inline-start: calc(-1 * var(--volteo-borde));
+  }
+
+  .volteo__control--siguiente:not(.volteo__control--esquina) {
+    inset-inline-end: calc(-1 * var(--volteo-borde));
+  }
+
+  .volteo__control--esquina {
+    inset-block: auto;
+    inline-size: 44px;
+    block-size: 44px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .volteo__control--esquina:active {
+    cursor: grabbing;
+  }
+
+  .volteo__control--arriba {
+    inset-block-start: 0;
+  }
+
+  .volteo__control--abajo {
+    inset-block-end: 0;
+  }
+
+  .volteo__control--esquina::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      var(--volteo-esquina, 135deg),
+      transparent 49%,
+      color-mix(in srgb, var(--cea-noche) 16%, transparent) 50%,
+      color-mix(in srgb, white 30%, transparent) 61%,
+      transparent 93%
+    );
+    transition: opacity 150ms ease-out;
+  }
+
+  .volteo__control--anterior.volteo__control--arriba { --volteo-esquina: 315deg; }
+  .volteo__control--siguiente.volteo__control--arriba { --volteo-esquina: 45deg; }
+  .volteo__control--anterior.volteo__control--abajo { --volteo-esquina: 225deg; }
+
+  @media (hover: hover) {
+    .volteo__control--esquina:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .libro-volteando .volteo__control--esquina::after {
+    opacity: 0;
+  }
+
+  @media (min-width: 1100px) {
+    .hoja.volteo__pliego {
+      --volteo-caras: 2;
+      perspective-origin: center center;
+    }
+
+    .libro-cerrado .volteo__pliego {
+      transform: translateX(-25%);
+    }
+
+    .libro-contratapa .volteo__pliego {
+      transform: translateX(25%);
+    }
+
+    .libro-contratapa .volteo__guarda--derecha {
+      opacity: 0;
+    }
+
+    .mesa :is(.volteo__camara-tapa:not(.volteo__camara-tapa--trasera),
+      .volteo__tapa-sombra:not(.volteo__tapa-sombra--trasera)) {
+      inset-inline-start: 50%;
+    }
+
+    .volteo__pliego > :is(.volteo__pagina--impar, .volteo__guarda--derecha) {
+      inset-inline-start: 50%;
+    }
+
+    .volteo__pliego > .volteo__guarda--izquierda,
+    .volteo__lomo {
+      display: block;
+    }
+
+    .volteo__lomo {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 50%;
+      inline-size: 2rem;
+      margin-inline-start: -1rem;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .volteo__hoja {
+      inset-inline-start: 50%;
+      transform-origin: left center;
+    }
+
+    .volteo__hoja--retroceso {
+      inset-inline-start: 0;
+      transform-origin: right center;
+    }
+
+    #paginas .paso {
+      inset-inline: -3.5rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    #paginas .paso {
+      inset-inline: clamp(-1.5rem, -4vw, -1rem);
+    }
+
+    #paginas .pagina--indice {
+      padding-inline: 1.85rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .volteo__sombra,
+    .volteo__brillo,
+    .volteo__control--esquina::after {
+      display: none;
+    }
+  }
+}
+
+@media print {
+  html.js,
+  html.js body {
+    height: auto;
+    overflow: visible;
+  }
+
+  html.js .pagina,
+  html.js .pagina__cuerpo {
+    overflow: visible !important;
+  }
+
+  :is(.volteo__guarda, .volteo__canto, .volteo__lomo, .volteo__animacion, .volteo__marco-sombra,
+    .volteo__sombra, .volteo__control, .volteo__camara-tapa, .volteo__tapa-sombra, .volteo__sombra-encuadernacion) {
+    display: none !important;
+  }
+}
