@@ -117,6 +117,26 @@ a:hover { text-decoration-thickness: 2px; }
    ========================================================= */
 .libro[hidden], .js body:not(.iniciado) .libro { display: none; }
 
+/* Mientras libro.js prepara las hojas, las tapas aún no tienen su posición
+   y se verían un instante en la esquina superior izquierda: se ocultan y se
+   muestra un aviso de carga sobre el escritorio. */
+.js body:not(.iniciado) .tapa { visibility: hidden; }
+.js body:not(.iniciado) .mesa::after {
+  content: "Preparando la cartilla…";
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 1.05rem/1.4 "Source Sans 3", system-ui, sans-serif;
+  color: #183a43;
+  pointer-events: none;
+}
+.js body.iniciado .tapa { animation: tapa-aparece 400ms cubic-bezier(.16, 1, .3, 1); }
+@keyframes tapa-aparece { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .js body.iniciado .tapa { animation: none; }
+}
+
 .barra {
   position: sticky; top: 0; z-index: 30;
   height: var(--barra-alto);
