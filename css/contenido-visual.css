@@ -163,6 +163,22 @@ html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .ficha__
   color: var(--texto);
 }
 
+/* Celdas de tabla: sin guiones de partición ni palabras cortadas en columnas angostas */
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla td,
+html body .contenido .tabla td,
+html body .lectura .tabla td {
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+html body .pagina--fluida .pagina__cuerpo.contenido .tabla td:first-child,
+html body .contenido .tabla td:first-child,
+html body .lectura .tabla td:first-child {
+  overflow-wrap: normal;
+}
+
 html body[data-tema="oscuro"] .pagina--fluida .pagina__cuerpo.contenido .tabla th {
   background: color-mix(in srgb, var(--cea-azul-noche, #5b78f0) 24%, var(--cea-noche, #0d2227));
   color: var(--cea-texto-noche, #e8efec);
