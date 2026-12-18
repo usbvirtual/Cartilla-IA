@@ -436,6 +436,7 @@
     el.ubicacion.textContent = abiertas.length === 2 ?
       'Págs. ' + (abiertas[0] + 1) + '–' + (abiertas[1] + 1) + ' / ' + paginas.length :
       'Pág. ' + (actual + 1) + ' / ' + paginas.length;
+    if (el.irCampo) el.irCampo.placeholder = String(actual + 1);
     document.title = titulo(actual) + ' · ' + tituloOriginal;
     el.anuncio.textContent = 'Página ' + (actual + 1) + ' de ' + paginas.length + '. ' + titulo(actual);
     document.dispatchEvent(new CustomEvent('cartilla:pagina', { detail: { id, indice: actual, total: paginas.length } }));
@@ -1425,12 +1426,36 @@
     if (ancho > 0) el.pliego.style.setProperty('--hoja-u', (ancho / 100).toFixed(3) + 'px');
   }
 
+  // Ir a una página escribiendo su número (el folio impreso en la hoja)
+  function prepararIrPagina() {
+    if (!el.irForm || !el.irCampo) return;
+    el.irCampo.setAttribute('aria-label', 'Número de página, de 1 a ' + paginas.length);
+    el.irCampo.addEventListener('input', () => {
+      el.irCampo.value = el.irCampo.value.replace(/\D/g, '');
+      el.irCampo.removeAttribute('aria-invalid');
+    });
+    el.irForm.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const numero = parseInt(el.irCampo.value, 10);
+      if (!Number.isInteger(numero) || numero < 1 || numero > paginas.length) {
+        el.irCampo.setAttribute('aria-invalid', 'true');
+        el.anuncio.textContent = 'Escriba un número de página entre 1 y ' + paginas.length + '.';
+        el.irCampo.select();
+        return;
+      }
+      el.irCampo.removeAttribute('aria-invalid');
+      el.irCampo.value = '';
+      el.irCampo.blur();
+      ir(numero - 1);
+    });
+  }
+
   function iniciar() {
     const selectores = {
       mesa: '#mesa', pliego: '#paginas', portada: '#portada', contratapa: '#contratapa',
       libro: '#libro', barra: '.barra',
       contenido: '#contenido', indice: '#indice', listas: '#indice-listas', ruta: '#indice-ruta', botonIndice: '#boton-indice',
-      velo: '#velo', tema: '#boton-tema', imprimir: '#boton-imprimir', ubicacion: '#ubicacion',
+      velo: '#velo', tema: '#boton-tema', imprimir: '#boton-imprimir', ubicacion: '#ubicacion', irForm: '#ir-pagina', irCampo: '#ir-pagina-numero',
       progreso: '#progreso-barra', progresoTexto: '#progreso-texto', anuncio: '#anuncio',
       anterior: '#paso-ant', siguiente: '#paso-sig'
     };
@@ -1451,6 +1476,7 @@
     pintarRuta(leer('ruta', null));
     tema(leer('tema', 'claro'));
     registrarEventos();
+    prepararIrPagina();
     document.fonts?.addEventListener('loadingdone', () => paginas.forEach((pagina) => laminas.delete(pagina)));
     document.body.classList.add('iniciado');
     confirmar(solicitud(location.hash, false));

@@ -439,7 +439,10 @@ body[data-tema="oscuro"] .contenido .ruta-rapida__niveles li.es-sugerida .ruta-r
 /* Encabezados de tabla legibles: sin mayúsculas forzadas ni letra monoespaciada espaciada,
    que en columnas angostas partían los títulos en muchas líneas. Las palabras no se cortan. */
 html body .pagina--fluida .contenido .tabla th,
-html body .pagina--fluida .contenido .tabla thead th {
+html body .pagina--fluida .contenido .tabla thead th,
+html body .contenido .tabla th,
+html body .contenido .tabla thead th,
+html body .lectura .tabla th {
   font-family: "Source Sans 3", system-ui, sans-serif !important;
   font-weight: 600 !important;
   text-transform: none !important;
@@ -448,4 +451,15 @@ html body .pagina--fluida .contenido .tabla thead th {
   hyphens: none;
   overflow-wrap: normal;
   word-break: normal;
+}
+
+/* Rótulos de los datos de cada ficha (Condiciones, Tiempo, Nivel de uso de IA):
+   solo la primera letra en mayúscula, como los encabezados de tabla. */
+html body .pagina--fluida .pagina__cuerpo.contenido .dato__rotulo,
+html body .contenido .dato__rotulo {
+  font-family: "Source Sans 3", system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.86em !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
 }

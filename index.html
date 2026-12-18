@@ -96,6 +96,11 @@
           <span class="barra__titulo">Cartilla IA para docentes</span>
         </a>
         <span class="barra__ubicacion" id="ubicacion"></span>
+        <form class="ir-pagina" id="ir-pagina" aria-label="Ir a una página" novalidate>
+          <label class="ir-pagina__rotulo" for="ir-pagina-numero">Ir a</label>
+          <input class="ir-pagina__campo" id="ir-pagina-numero" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" title="Escriba el número de página y pulse Enter">
+          <button class="ir-pagina__boton" type="submit" aria-label="Ir a la página escrita">Ir</button>
+        </form>
         <div class="barra__acciones">
           <div class="zoom" role="group" aria-label="Zoom">
             <button class="boton boton--icono" id="zoom-menos" type="button" aria-label="Alejar">

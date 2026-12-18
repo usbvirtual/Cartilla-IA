@@ -156,6 +156,26 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--texto-2); white-space: nowrap;
 }
 .barra__acciones { display: flex; gap: .4rem; }
+
+/* Ir a una página escribiendo su número */
+.ir-pagina { display: flex; align-items: center; gap: .3rem; margin-left: .6rem; flex: none; }
+.ir-pagina__rotulo { font: 600 .82rem/1 var(--f-texto); color: var(--texto-2); }
+.ir-pagina__campo {
+  width: 3.4em; height: 34px; padding: 0 .4em;
+  border: 1.5px solid var(--linea); border-radius: 999px;
+  background: transparent; color: var(--texto);
+  font: 600 .9rem/1 var(--f-texto); text-align: center; font-variant-numeric: tabular-nums;
+}
+.ir-pagina__campo::placeholder { color: var(--texto-2); opacity: .8; }
+.ir-pagina__campo:focus-visible { outline: 2px solid var(--cea-turquesa-dia, #0b7d90); outline-offset: 2px; border-color: transparent; }
+.ir-pagina__campo[aria-invalid="true"] { border-color: var(--cea-naranja-dia, #d95f06); }
+.ir-pagina__boton {
+  height: 34px; padding: 0 .85rem;
+  border: 1.5px solid var(--linea); border-radius: 999px;
+  background: transparent; color: var(--texto);
+  font: 600 .85rem/1 var(--f-texto); cursor: pointer;
+}
+.ir-pagina__boton:hover, .ir-pagina__boton:focus-visible { border-color: var(--cea-turquesa-dia, #0b7d90); outline: none; }
 .barra .boton--icono { border-color: transparent; }
 .barra .boton--icono:hover { border-color: var(--linea); }
 
@@ -295,6 +315,7 @@ body.indice-abierto .velo {
 /* ---------- Responsivo ---------- */
 @media (max-width: 720px) {
   .barra__ubicacion { display: none; }
+  .ir-pagina__rotulo { display: none; }
 }
 
 @media (max-width: 720px) {
@@ -353,3 +374,6 @@ body.zoom-activo .pagina__volver { pointer-events: none; }
   background: color-mix(in srgb, var(--fondo) 90%, transparent);
   border-bottom-color: color-mix(in srgb, var(--linea) 55%, transparent);
 }
+
+/* Sin menú lateral: se navega con el índice «Contenido», las flechas y «Ir a» */
+#boton-indice { display: none !important; }

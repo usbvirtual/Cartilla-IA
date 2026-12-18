@@ -14,6 +14,7 @@ html.js body.modo-lectura.visor-abierto {
 body.modo-lectura > #mesa,
 body.modo-lectura > .barra .zoom,
 body.modo-lectura > .barra .barra__ubicacion,
+body.modo-lectura > .barra .ir-pagina,
 body.modo-lectura > .barra .progreso,
 .lectura[hidden] {
   display: none !important;
