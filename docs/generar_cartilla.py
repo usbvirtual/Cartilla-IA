@@ -35,7 +35,16 @@ def celda(c, clave):
     c = c.strip()
     if c == '☐':
         return '<input type="checkbox" class="casilla" data-clave="%s" aria-label="Marcar">' % clave
-    return inline(c)
+    h = inline(c)
+    # Evita cortes en palabras con guion (p. ej. Co-diseñar), números de paso huérfanos y rangos cortos
+    partes = re.split(r'(<[^>]+>)', h)
+    for k in range(0, len(partes), 2):
+        if 'http' not in partes[k]:
+            partes[k] = re.sub(r'(?<=[A-Za-zÁÉÍÓÚÜÑáéíóúüñ])-(?=[A-Za-zÁÉÍÓÚÜÑáéíóúüñ])', '&#8209;', partes[k])
+    h = ''.join(partes)
+    h = re.sub(r'^((?:<[^>]+>)*)(\d+\.)\s+', r'\1\2&nbsp;', h)
+    h = re.sub(r'^(\d+)\s+a\s+(\d+)$', r'\1&nbsp;a&nbsp;\2', h)
+    return h
 
 contador_tabla = [0]
 def tabla(filas, pid):
@@ -77,7 +86,8 @@ def tabla(filas, pid):
             m = re.match(r'(\d+)\s*a\s*(\d+)', r[0].strip())
             ini = re.findall(r'\d+', r[2])
             empiece = re.sub(r'\b(\d)\b', r'<a href="#s\1">\1</a>', inline(r[2].strip()))
-            h += '<tr data-min="%s" data-max="%s" data-inicio="s%s"><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (m.group(1), m.group(2), ini[0] if ini else '1', inline(r[0].strip()), inline(r[1].strip()), empiece, inline(r[3].strip()))
+            rango = re.sub(r'^(\d+)\s+a\s+(\d+)$', r'\1&nbsp;a&nbsp;\2', inline(r[0].strip()))
+            h += '<tr data-min="%s" data-max="%s" data-inicio="s%s"><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (m.group(1), m.group(2), ini[0] if ini else '1', rango, inline(r[1].strip()), empiece, inline(r[3].strip()))
         return h + '</tbody></table><p class="rutas__resultado" data-resultado hidden></p></div>'
     verif = any('☐' in c for r in cuerpo for c in r)
     h = '<div class="tabla-contenedor bloque-tabla%s"><table class="tabla"><thead><tr>' + ''.join('<th scope="col">%s</th>' % inline(c.strip()) for c in cab) + '</tr></thead><tbody>'
