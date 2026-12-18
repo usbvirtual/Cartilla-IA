@@ -22,8 +22,6 @@ Crouch, C. H. y Mazur, E. (2001). Peer Instruction: Ten years of experience and 
 
 Fink, L. D. (2003). *Creating significant learning experiences: An integrated approach to designing college courses*. Jossey-Bass. Guía abreviada del autor: *A self-directed guide to designing courses for significant learning*. https://www.bu.edu/sph/files/2014/03/www.deefinkandassociates.com_GuidetoCourseDesignAug05.pdf
 
-*Guía didáctica mediada por las tecnologías de información y comunicación*. (s. f.). [Documento institucional no publicado].
-
 Herreid, C. F. (2007). *Start with a story: The case study method of teaching college science*. NSTA Press.
 
 Herrera-Quintero, L. K., Sánchez-Torres, J. M., Chaparro-Díaz, L., Carreño-Moreno, S. P. y Sánchez-Mendoza, Y. E. (2025). Inteligencia artificial en la educación en ingeniería: potenciar lo humano, no reemplazarlo [Editorial]. *Ingeniería e Investigación, 45*(1), e121430. https://doi.org/10.15446/ing.investig.121430

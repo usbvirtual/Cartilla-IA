@@ -25,7 +25,7 @@ Esta lista reúne en una sola hoja los controles de los apartados 3 (plan), 5 (r
 ## Glosario
 
 - **Agencia:** modo de interacción en el que se configura un sistema para realizar tareas futuras con cierta autonomía.
-- **Alineación constructiva:** coherencia entre el resultado de aprendizaje, la actividad y la evaluación (Biggs et al., 2022; *Guía didáctica mediada por las tecnologías*, s. f.).
+- **Alineación constructiva:** coherencia entre el resultado de aprendizaje, la actividad y la evaluación (Biggs et al., 2022).
 - **Alucinación:** afirmación sin sustento que la IA presenta como si fuera cierta, como una cita o una referencia inexistente.
 - **Ampliación:** modo de interacción en el que el docente trabaja con la IA en varias rondas para mejorar una propuesta.
 - **Automatización:** modo de interacción en el que la IA ejecuta una tarea puntual.
