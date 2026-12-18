@@ -3,7 +3,7 @@
 *Escenario: El docente diseña · Propósito: Construir criterios alineados con el resultado de aprendizaje*
 
 ### Para qué sirve
-Permite elaborar borradores de rúbricas analíticas con descriptores observables y graduados por nivel, alineados con el resultado de aprendizaje (Biggs et al., 2022). Transparenta expectativas antes de la entrega y favorece una valoración consistente.
+Permite elaborar borradores de rúbricas analíticas con descriptores observables y graduados por nivel, alineados con el resultado de aprendizaje (Biggs et al., 2022; Instituto de Docencia Universitaria, s. f.). Transparenta expectativas antes de la entrega y favorece una valoración consistente.
 
 ### Antes de empezar
 - **Condiciones:** Resultado de aprendizaje redactado, evidencia definida y nivel de uso de IA permitido (apartado 6).

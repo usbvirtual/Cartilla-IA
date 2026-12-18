@@ -22,7 +22,11 @@ Crouch, C. H. y Mazur, E. (2001). Peer Instruction: Ten years of experience and 
 
 Fink, L. D. (2003). *Creating significant learning experiences: An integrated approach to designing college courses*. Jossey-Bass. Guía abreviada del autor: *A self-directed guide to designing courses for significant learning*. https://www.bu.edu/sph/files/2014/03/www.deefinkandassociates.com_GuidetoCourseDesignAug05.pdf
 
+*Guía didáctica mediada por las tecnologías de información y comunicación*. (s. f.). [Documento institucional no publicado].
+
 Herreid, C. F. (2007). *Start with a story: The case study method of teaching college science*. NSTA Press.
+
+Herrera-Quintero, L. K., Sánchez-Torres, J. M., Chaparro-Díaz, L., Carreño-Moreno, S. P. y Sánchez-Mendoza, Y. E. (2025). Inteligencia artificial en la educación en ingeniería: potenciar lo humano, no reemplazarlo [Editorial]. *Ingeniería e Investigación, 45*(1), e121430. https://doi.org/10.15446/ing.investig.121430
 
 Hmelo-Silver, C. E. (2004). Problem-based learning: What and how do students learn? *Educational Psychology Review, 16*(3), 235–266. https://doi.org/10.1023/B:EDPR.0000034022.16470.f3
 
@@ -42,11 +46,15 @@ OCDE. (2026). *OECD Digital Education Outlook 2026: Exploring effective uses of 
 
 Perkins, M., Roe, J. y Furze, L. (2024). *The AI Assessment Scale revisited: A framework for educational assessment* [Preprint]. arXiv. https://arxiv.org/abs/2412.09029
 
+Presidencia de la República de Colombia. (2017, 29 de agosto). Decreto 1421 de 2017, por el cual se reglamenta en el marco de la educación inclusiva la atención educativa a la población con discapacidad. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=87040
+
 Rao, D. y Stupans, I. (2012). Exploring the potential of role play in higher education: Development of a typology and teacher guidelines. *Innovations in Education and Teaching International, 49*(4), 427–436. https://doi.org/10.1080/14703297.2012.728879
 
 Superintendencia de Industria y Comercio [SIC]. (2024, 21 de agosto). Circular Externa 002 de 2024: Lineamientos sobre el tratamiento de datos personales en sistemas de inteligencia artificial. https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf
 
 Thomas, J. W. (2000). *A review of research on project-based learning*. The Autodesk Foundation. https://www.pblworks.org/research/research-review-research-project-based-learning
+
+Universidad de los Andes. (2024). *Lineamientos para el uso de inteligencia artificial generativa (IAG) en la Universidad de los Andes*. https://didacta.uniandes.edu.co/wp-content/uploads/2025/10/lineamientos-uso-inteligencia-artificial-generativa-IAG-uniandes.pdf
 
 Universidad Galileo, Departamento GES. (s. f.). *Potenciando la educación con inteligencia artificial: Guía de buenas prácticas para docentes*. Universidad Galileo.
 

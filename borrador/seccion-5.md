@@ -6,7 +6,7 @@
 
 ## El ciclo de producción: describir, generar, verificar y adaptar
 
-La inteligencia artificial generativa (IA) agiliza la preparación de guías, organizadores visuales y materiales multimediales. Ahora bien, en educación superior, la intención pedagógica decide el uso de la IA: la herramienta ofrece un punto de partida, mientras usted conserva el criterio disciplinar y la responsabilidad formativa. Dado lo anterior, y con la actividad ya planeada según el apartado 3, conviene seguir un ciclo de cuatro pasos para convertir un borrador en un recurso confiable. Si la verificación falla, vuelva a generar; si el problema está en lo que pidió, vuelva a describir.
+La inteligencia artificial generativa (IA) agiliza la preparación de guías, organizadores visuales y materiales multimediales. Ahora bien, en educación superior, la intención pedagógica decide el uso de la IA: la herramienta ofrece un punto de partida, mientras usted conserva el criterio disciplinar y la responsabilidad formativa (Instituto de Docencia Universitaria, s. f.). Dado lo anterior, y con la actividad ya planeada según el apartado 3, conviene seguir un ciclo de cuatro pasos para convertir un borrador en un recurso confiable. Si la verificación falla, vuelva a generar; si el problema está en lo que pidió, vuelva a describir.
 
 | Paso | Qué hacer |
 | --- | --- |
@@ -76,7 +76,7 @@ Los siguientes ejemplos se pueden adaptar a cualquier asistente conversacional d
 - **Describir.** Comparta las instrucciones de una actividad o un texto denso de su curso.
 - **Generar.** Pida una versión en lenguaje claro organizada como infografía de pasos, sin cambiar los requisitos.
 - **Verificar.** Compare ambas versiones y confirme que no cambió ningún requisito ni fecha.
-- **Adaptar.** Ofrezca las dos versiones a sus estudiantes, en coherencia con el Diseño Universal para el Aprendizaje (DUA).
+- **Adaptar.** Ofrezca las dos versiones a sus estudiantes, en coherencia con el Diseño Universal para el Aprendizaje (DUA) que define el Decreto 1421 de 2017.
 
 > **Así quedaría el prompt:**
 > Actúe como especialista en lenguaje claro y diseño de materiales. Le comparto las instrucciones del trabajo final de mi curso de Derecho Constitucional, de primer semestre. Conviértalas en una infografía vertical de una página para estudiantes que recién ingresan a la universidad: un título, una ruta de cinco pasos numerados con frases cortas, un recuadro con los criterios de evaluación y un glosario de tres términos. No cambie los requisitos, los criterios ni las fechas. Si no puede generar la imagen, entregue el texto organizado por bloques para diseñarla.

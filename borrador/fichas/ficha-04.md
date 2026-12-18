@@ -4,7 +4,7 @@
 
 ### Para qué sirve
 
-Permite practicar la escucha, las preguntas y la comprobación de lo entendido. En Enfermería, apoya el resultado de aprendizaje de realizar una entrevista inicial con preguntas abiertas y lenguaje respetuoso.
+Permite practicar la escucha, las preguntas y la comprobación de lo entendido en un escenario simulado por la IA (Instituto de Docencia Universitaria, s. f.). En Enfermería, apoya el resultado de aprendizaje de realizar una entrevista inicial con preguntas abiertas y lenguaje respetuoso.
 
 ### Antes de empezar
 

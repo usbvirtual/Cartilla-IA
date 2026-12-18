@@ -25,13 +25,13 @@ Esta lista reúne en una sola hoja los controles de los apartados 3 (plan), 5 (r
 ## Glosario
 
 - **Agencia:** modo de interacción en el que se configura un sistema para realizar tareas futuras con cierta autonomía.
-- **Alineación constructiva:** coherencia entre el resultado de aprendizaje, la actividad y la evaluación.
+- **Alineación constructiva:** coherencia entre el resultado de aprendizaje, la actividad y la evaluación (Biggs et al., 2022; *Guía didáctica mediada por las tecnologías*, s. f.).
 - **Alucinación:** afirmación sin sustento que la IA presenta como si fuera cierta, como una cita o una referencia inexistente.
 - **Ampliación:** modo de interacción en el que el docente trabaja con la IA en varias rondas para mejorar una propuesta.
 - **Automatización:** modo de interacción en el que la IA ejecuta una tarea puntual.
 - **Declaración de uso:** nota que indica qué herramienta de IA se usó, para qué y cómo se revisó lo que produjo.
 - **Descarga cognitiva:** delegación de tareas mentales en un recurso externo; es un riesgo cuando se delega lo que se busca aprender.
-- **Diseño Universal para el Aprendizaje (DUA):** enfoque que ofrece varias formas de acceder al contenido, participar y demostrar lo aprendido.
+- **Diseño Universal para el Aprendizaje (DUA):** enfoque que ofrece varias formas de acceder al contenido, participar y demostrar lo aprendido (Decreto 1421 de 2017).
 - **Inteligencia artificial generativa (IA):** sistemas que producen textos, imágenes, audio o video a partir de una instrucción.
 - **Instrucción (prompt):** solicitud que se le hace a la herramienta; en esta cartilla se organiza en rol, contexto, tarea, formato y criterios.
 - **Investigación profunda:** función de algunas herramientas que busca, lee y sintetiza varias fuentes en línea y entrega un informe con enlaces.

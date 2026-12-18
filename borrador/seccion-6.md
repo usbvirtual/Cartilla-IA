@@ -21,8 +21,8 @@ La *AI Assessment Scale* (Perkins et al., 2024) propone cinco niveles, del 1 «s
 ## Tres recomendaciones que complementan la escala
 
 - **Evaluar el proceso, no solo el producto.** Entregas parciales, bitácoras, sustentaciones orales y versiones con comentarios hacen visible el razonamiento del estudiante.
-- **Pedir la declaración de uso.** En los niveles 2 a 5, el estudiante indica qué herramienta usó, para qué y qué modificó.
-- **No basar decisiones en detectores de IA.** Su fiabilidad es baja y pueden producir acusaciones injustas. La prevención está en el diseño de la tarea, no en la detección.
+- **Pedir la declaración de uso.** En los niveles 2 a 5, el estudiante indica qué herramienta usó, para qué y qué modificó (Universidad Galileo, Departamento GES, s. f.).
+- **No basar decisiones en detectores de IA.** Su fiabilidad es baja y pueden producir acusaciones injustas (Herrera-Quintero et al., 2025; Universidad de los Andes, 2024). La prevención está en el diseño de la tarea, no en la detección.
 
 La IA también puede apoyar al docente en la evaluación: proponer borradores de rúbricas, preguntas por nivel de dificultad o retroalimentaciones modelo. La calificación y la retroalimentación final siguen siendo responsabilidad del docente.
 

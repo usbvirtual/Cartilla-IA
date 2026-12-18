@@ -435,3 +435,17 @@ body[data-tema="oscuro"] .contenido .ruta-rapida__niveles li.es-sugerida .ruta-r
 .contenido .recuadros-par { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; align-items: stretch; }
 .contenido .recuadros-par > .recuadro { margin: 0 !important; }
 @media print { .contenido .recuadros-par { break-inside: avoid; } }
+
+/* Encabezados de tabla legibles: sin mayúsculas forzadas ni letra monoespaciada espaciada,
+   que en columnas angostas partían los títulos en muchas líneas. Las palabras no se cortan. */
+html body .pagina--fluida .contenido .tabla th,
+html body .pagina--fluida .contenido .tabla thead th {
+  font-family: "Source Sans 3", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  vertical-align: bottom;
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}

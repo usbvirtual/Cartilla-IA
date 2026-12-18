@@ -10,9 +10,9 @@ La inteligencia artificial generativa (IA) produce textos, imágenes o audios a 
 
 ## Límites que conviene revisar
 
-Las **alucinaciones** son afirmaciones sin sustento que parecen ciertas. Por ejemplo, la IA puede atribuir una idea a un artículo inexistente. Antes de recomendar una lectura sugerida, localice el texto original y compruebe que respalda la afirmación.
+Las **alucinaciones** son afirmaciones sin sustento que parecen ciertas. Por ejemplo, la IA puede atribuir una idea a un artículo inexistente (Instituto de Docencia Universitaria, s. f.). Antes de recomendar una lectura sugerida, localice el texto original y compruebe que respalda la afirmación.
 
-Los **sesgos** pueden reflejar qué grupos o contextos están menos representados en los datos de entrenamiento. Si un caso de emprendimiento supone que todos los negocios tienen internet estable, ajuste esa condición al contexto de sus estudiantes.
+Los **sesgos** pueden reflejar qué grupos o contextos están menos representados en los datos de entrenamiento (Instituto de Docencia Universitaria, s. f.). Si un caso de emprendimiento supone que todos los negocios tienen internet estable, ajuste esa condición al contexto de sus estudiantes.
 
 La **actualización** depende de la información disponible. Un modelo puede desconocer hechos posteriores a su entrenamiento. Si necesita información reciente, compruebe que la herramienta realizó una búsqueda web, abra los enlaces a las fuentes originales y revise la fecha y el pasaje que respalda cada afirmación.
 

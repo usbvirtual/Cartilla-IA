@@ -4,7 +4,7 @@
 
 ### Para qué sirve
 
-Pone a prueba una tesis mediante una objeción que el grupo debe responder con evidencia. Apoya resultados de aprendizaje que exigen sostener una postura, examinar sus supuestos y precisar su alcance.
+Pone a prueba una tesis mediante una objeción que el grupo debe responder con evidencia; la IA presenta contraargumentos para estimular el pensamiento crítico (Instituto de Docencia Universitaria, s. f.). Apoya resultados de aprendizaje que exigen sostener una postura, examinar sus supuestos y precisar su alcance.
 
 ### Antes de empezar
 

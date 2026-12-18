@@ -4,7 +4,7 @@
 
 ### Para qué sirve
 
-Permite que el estudiante explique cómo aborda un problema y revise su procedimiento con preguntas. Apoya resultados de aprendizaje que exigen justificar una estrategia, como elegir una representación para resolver un problema de proporcionalidad.
+Permite que el estudiante explique cómo aborda un problema y revise su procedimiento con preguntas. Apoya resultados de aprendizaje que exigen justificar una estrategia, como elegir una representación para resolver un problema de proporcionalidad. La IA actúa como un interlocutor que cuestiona, a la manera de un oponente socrático (Instituto de Docencia Universitaria, s. f.).
 
 ### Antes de empezar
 

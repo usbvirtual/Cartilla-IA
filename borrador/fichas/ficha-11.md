@@ -3,7 +3,7 @@
 *Escenario: El docente diseña · Propósito: Preparar borradores de retroalimentación que el docente revisa*
 
 ### Para qué sirve
-Agiliza la redacción de comentarios formativos iniciales a partir de los criterios del curso, especialmente en grupos numerosos. Apoya resultados de aprendizaje centrados en mejorar borradores y procesos, manteniendo siempre el juicio final del docente.
+Agiliza la redacción de comentarios formativos iniciales a partir de los criterios del curso, especialmente en grupos numerosos (Instituto de Docencia Universitaria, s. f.). Apoya resultados de aprendizaje centrados en mejorar borradores y procesos, manteniendo siempre el juicio final del docente.
 
 ### Antes de empezar
 - **Condiciones:** Rúbrica o lista de criterios clara y entregas previamente anonimizadas (sin nombres, correos ni códigos).

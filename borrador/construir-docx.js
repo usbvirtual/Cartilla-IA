@@ -58,6 +58,7 @@ function table(rows) {
   widths[widths.indexOf(Math.max(...widths))] += diff;
   const mk = (cells, head) => new TableRow({
     tableHeader: head,
+    cantSplit: true,
     children: cells.map((c, i) => new TableCell({
       width: { size: widths[i], type: WidthType.DXA },
       borders: cellBorders(),
