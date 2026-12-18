@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1344, initial-scale=1.0" />
+  <title>Mapa de estrategias didácticas · Cartilla IA para docentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1344px;
+      height: 748px;
+      background: #fafbf7;
+      color: #183a43;
+      font-family: "Source Sans 3", "Segoe UI", Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    svg {
+      display: block;
+      width: 1344px;
+      height: 748px;
+    }
+    .titulo {
+      font-family: "Manrope", "Segoe UI", Calibri, sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      fill: #183a43;
+      letter-spacing: -0.015em;
+    }
+    .eje-titulo {
+      font-family: "Manrope", "Segoe UI", Calibri, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #183a43;
+    }
+    .franja-nombre {
+      font-family: "Manrope", "Segoe UI", Calibri, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #183a43;
+    }
+    .franja-sub {
+      font-family: "Source Sans 3", "Segoe UI", Calibri, sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      fill: #47656e;
+    }
+    .col-etiqueta {
+      font-family: "Source Sans 3", "Segoe UI", Calibri, sans-serif;
+      font-size: 19.5px;
+      font-weight: 600;
+      fill: #47656e;
+    }
+    .pill-texto {
+      font-family: "Manrope", "Segoe UI", Calibri, sans-serif;
+      font-size: 19.5px;
+      font-weight: 700;
+      fill: #183a43;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1344 748" width="1344" height="748" xmlns="http://www.w3.org/2000/svg">
+    <!-- Fondo papel CEA -->
+    <rect width="1344" height="748" fill="#fafbf7" />
+
+    <!-- Título -->
+    <text x="42" y="54" class="titulo">La estrategia se elige por el desempeño que pide el RA y el tiempo disponible</text>
+
+    <!-- Marco interior del mapa -->
+    <rect x="264" y="98" width="1038" height="514" rx="16" fill="#ffffff" stroke="#b2c7cd" stroke-width="2" />
+
+    <!-- Líneas horizontales de franjas (Curso / Unidad / Sesión) -->
+    <line x1="265" y1="260" x2="1301" y2="260" stroke="#d5e1e4" stroke-width="1.5" />
+    <line x1="265" y1="434" x2="1301" y2="434" stroke="#d5e1e4" stroke-width="1.5" />
+
+    <!-- Líneas verticales discontinuas de columnas -->
+    <line x1="471.6" y1="99" x2="471.6" y2="611" stroke="#d5e1e4" stroke-width="1.5" stroke-dasharray="6 6" />
+    <line x1="679.2" y1="99" x2="679.2" y2="611" stroke="#d5e1e4" stroke-width="1.5" stroke-dasharray="6 6" />
+    <line x1="886.8" y1="99" x2="886.8" y2="611" stroke="#d5e1e4" stroke-width="1.5" stroke-dasharray="6 6" />
+    <line x1="1094.4" y1="99" x2="1094.4" y2="611" stroke="#d5e1e4" stroke-width="1.5" stroke-dasharray="6 6" />
+
+    <!-- Eje Y: título vertical -->
+    <text x="52" y="355" text-anchor="middle" class="eje-titulo" transform="rotate(-90 52 355)">Duración</text>
+
+    <!-- Eje Y: franjas -->
+    <text x="246" y="172" text-anchor="end" class="franja-nombre">Curso</text>
+    <text x="246" y="198" text-anchor="end" class="franja-sub">un semestre</text>
+
+    <text x="246" y="340" text-anchor="end" class="franja-nombre">Unidad</text>
+    <text x="246" y="366" text-anchor="end" class="franja-sub">2 a 5 semanas</text>
+
+    <text x="246" y="516" text-anchor="end" class="franja-nombre">Sesión</text>
+    <text x="246" y="542" text-anchor="end" class="franja-sub">1,5 a 3 horas</text>
+
+    <!-- Eje X: categorías -->
+    <text x="367.8" y="648" text-anchor="middle" class="col-etiqueta">Comprender</text>
+    <text x="575.4" y="648" text-anchor="middle" class="col-etiqueta">Aplicar</text>
+    <text x="783.0" y="648" text-anchor="middle" class="col-etiqueta">Analizar</text>
+    <text x="990.6" y="648" text-anchor="middle" class="col-etiqueta">Argumentar</text>
+    <text x="1198.2" y="648" text-anchor="middle" class="col-etiqueta">Crear</text>
+
+    <!-- Eje X: título con flecha -->
+    <text x="783" y="698" text-anchor="middle" class="eje-titulo">Complejidad del desempeño →</text>
+
+    <!-- Estrategia transversal: Portafolio reflexivo (Naranja CEA) -->
+    <rect x="284" y="128" width="782" height="54" rx="14" fill="#fef1e8" stroke="#d95f06" stroke-width="2.2" />
+    <text x="675" y="162" text-anchor="middle" class="pill-texto">Portafolio reflexivo · en paralelo a la unidad o el curso</text>
+
+    <!-- Proyectos y retos (entre Unidad y Curso, Crear) -->
+    <rect x="1105" y="224" width="186" height="72" rx="14" fill="#eaf3fa" stroke="#0860a0" stroke-width="2.2" />
+    <text x="1198" y="254" text-anchor="middle" class="pill-texto">Proyectos</text>
+    <text x="1198" y="280" text-anchor="middle" class="pill-texto">y retos</text>
+
+    <!-- Basado en problemas (Unidad, Analizar) -->
+    <rect x="690" y="304" width="186" height="72" rx="14" fill="#eaf3fa" stroke="#0860a0" stroke-width="2.2" />
+    <text x="783" y="334" text-anchor="middle" class="pill-texto">Basado en</text>
+    <text x="783" y="360" text-anchor="middle" class="pill-texto">problemas</text>
+
+    <!-- Simulación y juego de roles (entre Sesión y Unidad, Aplicar) -->
+    <rect x="482" y="398" width="186" height="72" rx="14" fill="#eaf3fa" stroke="#0860a0" stroke-width="2.2" />
+    <text x="575" y="428" text-anchor="middle" class="pill-texto">Simulación y</text>
+    <text x="575" y="454" text-anchor="middle" class="pill-texto">juego de roles</text>
+
+    <!-- Aula invertida (Sesión, Comprender) -->
+    <rect x="275" y="462" width="186" height="50" rx="14" fill="#eaf3fa" stroke="#0860a0" stroke-width="2.2" />
+    <text x="368" y="494" text-anchor="middle" class="pill-texto">Aula invertida</text>
+
+    <!-- Instrucción entre pares (Sesión, Comprender) -->
+    <rect x="275" y="526" width="186" height="72" rx="14" fill="#eaf3fa" stroke="#0860a0" stroke-width="2.2" />
+    <text x="368" y="556" text-anchor="middle" class="pill-texto">Instrucción</text>
+    <text x="368" y="582" text-anchor="middle" class="pill-texto">entre pares</text>
+
+    <!-- Estudio de caso (Sesión, Analizar) -->
+    <rect x="690" y="480" width="186" height="72" rx="14" fill="#eaf3fa" stroke="#0860a0" stroke-width="2.2" />
+    <text x="783" y="510" text-anchor="middle" class="pill-texto">Estudio</text>
+    <text x="783" y="536" text-anchor="middle" class="pill-texto">de caso</text>
+
+    <!-- Debate (Sesión, Argumentar) -->
+    <rect x="898" y="491" width="186" height="50" rx="14" fill="#eaf3fa" stroke="#0860a0" stroke-width="2.2" />
+    <text x="991" y="523" text-anchor="middle" class="pill-texto">Debate</text>
+  </svg>
+</body>
+</html>
